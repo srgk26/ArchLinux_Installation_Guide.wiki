@@ -94,6 +94,35 @@ add to Hooks="": encrypt --> in-between keyboard & fsck
 vim /etc/default/grub
 line 13: GRUB_ENABLE_CRYPTODISK=y
 
+
+
+
+
+
+
+8200 for Linux swap
+1GB for Linux swap partition
+After partition:
+
+cryptsetup -yv luksFormat /dev/sda7
+cryptsetup luksOpen /dev/sda7 cryptroot
+
+mkfs.ext4 /dev/mapper/cryptroot
+mount /dev/mapper/cryptroot /mnt
+mkdir -p /mnt/boot/efi
+mkfs.vfat /dev/sda6
+mount /dev/sda6 /mnt/boot/efi
+mkswap /dev/sda8
+swapon /dev/sda2
+pacstrap /mnt base base-devel networkmanager gnome gnome-extra os-prober tmux atom julia r
+genfstab -U /mnt >> /mnt/etc/fstab
+arch-chroot /mnt
+
+pacman -S grub efibootmgr dosfstools os-prober mtools
+grub-install --target=x86_64-efi  --bootloader-id=arch_uefi --recheck
+mkdir /boot/grub
+grub-mkconfig -o /boot/grub/grub.cfg
+
 pacman -S efibootmgr
 
 pacman -S grub-customizer
