@@ -1,0 +1,85 @@
+# Minimalistic Installation Instructions
+
+This guide provides instructions for the very basic installation of Arch Linux on your system. To refer to my more personalised installation set of instructions, please refer to the 'Personalised Installation' wiki page. This could be useful if you would like more clarity and the configuration options available for Arch Linux installations.
+
+Also, Windows users kindly note, procedures 1-3 are rather platform-specific to Mac OS X systems. While the desired goal at each procedure remains the same, the method would differ. Please feel free to refer to the links provided below and other alternative instructions for more detail to execute procedures 1-3. Procedures 4 onward would apply for both Mac OS X and Windows systems.
+
+## Procedure 1: Partition hard-drive for Mac OS X to leave as much space as desired for GNU/Linux
+
+Unfortunately, this procedure applies only for Mac OS X systems. For Windows OS, please look for alternative instructions to partition your hard drive and proceed to Procedure 2.
+
+For Mac OS X:
+  1. Press cmd + spacebar to open spotlight. Type to open 'Disk Utility'
+  2. From the Disk Utility toolbar, click the 'View' button, and then select the 'Show All Devices' item from the dropdown menu.
+  3. Click the main device of the computer to install Linux in. This would usually be disk1. Click on the 'Partition' tab. Click the '+' button and select size (as much as desired). Type 'To-delete' under Name. Select 'Apple File System (APFS)' as the Format. Click 'Apple' to partition the disk.
+
+## Procedure 2: Create ***Manjaro*** Installer USB drive
+
+We will be installing Arch Linux on our systems by first installing Manjaro due to the much simpler installation that Manjaro installation provides, yet similar to Arch Linux. This will bypass problems in non-detection of WiFi during direct Arch Linux installation and easier installation of bootloader at the end.
+
+  1. Go to https://manjaro.org/download/ --> choose your desktop environment --> download **both** the ISO image and the GPG signature to your downloads folder.
+  2. Now, we need to verify the ISO image with the GPG signature and create the Manjaro installer USB drive. Platform specific instructions are in:
+https://wiki.manjaro.org/index.php?title=Check_a_Downloaded_ISO_Image_For_Errors
+https://wiki.archlinux.org/index.php/USB_flash_installation_media
+  3. Press cmd + spacebar to open spotlight. Type to open 'Terminal' ## For Mac users only. For Windows. please look in the links above.
+  4. Copy and paste: ## For Mac users only. For Windows. please look in the links above.
+
+*Note: Do not copy either the '$' or the '#' that comes in front of the code. $ signifies non-root user, # signifies root user. # at the end of code signifies comment character.*
+
+```
+$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" ## Install Homebrew package manager for OS X
+$ brew install coreutils ## Install coreutils package for the sha256sum command
+$ cd ~/Downloads ## Change directory to the downloads folder
+$ sha256sum  manjaro-xfce-0.8.1-x86_64.iso ## Change the manjaro ISO image file to the one you downloaded
+```
+
+  5. Now insert your USB drive. Make sure it is empty, or empty it before continue. **The following steps WILL wipe away all content in your USB drive.** Cope and paste: ## For Mac users only. For Windows. please look in the links above.
+
+```
+$ diskutil list ## Identify the USB drive
+$ diskutil unmountDisk /dev/disk2 ## Unmount the USB drive, replacing '2' with the disk number of your USB drive.
+$ sudo dd if=path/to/arch.iso of=/dev/rdisk2 bs=1m ## Transfer iso image to USB drive, replacing '2' with the disk number of your USB drive. Requires root password.
+```
+
+Now the ISO image has been copied into your USB drive.
+
+## Procedure 3: Reboot your computer
+
+Now restart and boot your computer to show all bootable devices available. For Macbooks, this is done by holding doen the 'options' key while restarting. For other laptops, please refer to your specific hardware instructions.
+
+When all the bootable devices are displayed, click to open the bootable USB device.
+
+## Procedure 4: Installing Manjaro on computer
+
+From this point onwards, all procedures remain exactly the same for Windows and Mac systems as all operations will now be run under Linux.
+
+  1. Enter Manjaro live environment
+  2. Click 'Menu' toolbar at the top-left corner of the screen --> open 'Settings' --> enable WiFi --> exit
+  3. Open 'Terminal' from the sidebar and type `# lsblk` to view all devices. Identify the device where Manjaro will be installed. This is usually 'sda'.
+  4. The following steps will be used to partition the device for Manjaro and Arch Linux:
+    a. Type `# cgdisk /dev/sda`. This will open a menu showing all partitions for device 'sda'. This tool will enable you to delete and create new partitions. Note the partition number for the partition named 'To-delete' that we created earlier in procedure 1.
+    b. Use the arrow keys to click on [delete] to delete that partition. This creates free space over that partition.
+    c. Over the free space, click on [New] and perform the following:
+      For Manjaro:
+        1. For 'First sector:', simply press enter to choose the default.
+        2. For 'Size in sectors', enter 5GB (or as much space preferred - minimum is 5GB) and press enter.
+        3. For 'Hex code', simply press enter to choose the default.
+        4. For 'Enter new partition name', type 'Manjaro'.
+      Click on [New] to repeat for Arch Linux:
+        1. For 'First sector:', simply press enter to choose the default.
+        2. For 'Size in sectors', enter 300GB (or as much/less space preferred - minimum is 5GB) and press enter.
+        3. For 'Hex code', simply press enter to choose the default.
+        4. For 'Enter new partition name', type 'Arch Linux'.
+      Click on [New] to repeat for swap partition:
+        1. For 'First sector:', simply press enter to choose the default.
+        2. For 'Size in sectors', enter 1GB (or as much/less space preferred) and press enter.
+        3. For 'Hex code', type '8200' and press enter.
+        4. For 'Enter new partition name', type 'Linux swap'.
+      Click on [Write] to apply changes and type 'yes' to confirm.
+    d. To resize partitions instead, type `# cfdisk` and press [Resize] to resize partition. Press [Write] to apply these changes.
+    e. Close the Terminal window.
+  5. In the welcome window, click 'Launch installer' to launch the installer.
+  4. Choose your timezone, keyboard layout and language
+  5. Partition your device performing the following:
+    a. Click on the 'Erase disk' option.
+    b. Click on the 'Encrypt system'
