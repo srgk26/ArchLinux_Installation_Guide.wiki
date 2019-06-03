@@ -57,29 +57,30 @@ From this point onwards, all procedures remain exactly the same for Windows and 
   2. Click 'Menu' toolbar at the top-left corner of the screen --> open 'Settings' --> enable WiFi --> exit
   3. Open 'Terminal' from the sidebar and type `# lsblk` to view all devices. Identify the device where Manjaro will be installed. This is usually 'sda'.
   4. The following steps will be used to partition the device for Manjaro and Arch Linux:
-    a. Type `# cgdisk /dev/sda`. This will open a menu showing all partitions for device 'sda'. This tool will enable you to delete and create new partitions. Note the partition number for the partition named 'To-delete' that we created earlier in procedure 1.
-    b. Use the arrow keys to click on [delete] to delete that partition. This creates free space over that partition.
-    c. Over the free space, click on [New] and perform the following:
-      For Manjaro:
-        1. For 'First sector:', simply press enter to choose the default.
-        2. For 'Size in sectors', enter 5GB (or as much space preferred - minimum is 5GB) and press enter.
-        3. For 'Hex code', simply press enter to choose the default.
-        4. For 'Enter new partition name', type 'Manjaro'.
-      Click on [New] to repeat for Arch Linux:
-        1. For 'First sector:', simply press enter to choose the default.
-        2. For 'Size in sectors', enter 300GB (or as much/less space preferred - minimum is 5GB) and press enter.
-        3. For 'Hex code', simply press enter to choose the default.
-        4. For 'Enter new partition name', type 'Arch Linux'.
-      Click on [New] to repeat for swap partition:
-        1. For 'First sector:', simply press enter to choose the default.
-        2. For 'Size in sectors', enter 1GB (or as much/less space preferred) and press enter.
-        3. For 'Hex code', type '8200' and press enter.
-        4. For 'Enter new partition name', type 'Linux swap'.
-      Click on [Write] to apply changes and type 'yes' to confirm.
-    d. To resize partitions instead, type `# cfdisk` and press [Resize] to resize partition. Press [Write] to apply these changes.
-    e. Close the Terminal window.
+<div>
+<ul>a. Type `# cgdisk /dev/sda`. This will open a menu showing all partitions for device 'sda'. This tool will enable you to delete and create new partitions. Note the partition number for the partition named 'To-delete' that we created earlier in procedure 1.</ul>
+<ul>b. Use the arrow keys to click on [delete] to delete that partition. This creates free space over that partition.</ul>
+<ul>c. Over the free space, click on [New] and perform the following:
+<ul>For Manjaro:
+<ul>1. For 'First sector:', simply press enter to choose the default.</ul>
+<ul>2. For 'Size in sectors', enter 5GB (or as much space preferred - minimum is 5GB) and press enter.</ul>
+<ul>3. For 'Hex code', simply press enter to choose the default.</ul>
+<ul>4. For 'Enter new partition name', type 'Manjaro'.</ul></ul>
+<ul>Click on [New] to repeat for Arch Linux:
+<ul>1. For 'First sector:', simply press enter to choose the default.</ul>
+<ul>2. For 'Size in sectors', enter 300GB (or as much/less space preferred - minimum is 5GB) and press enter.</ul>
+<ul>3. For 'Hex code', simply press enter to choose the default.</ul>
+<ul>4. For 'Enter new partition name', type 'Arch Linux'.</ul></ul>
+<ul>Click on [New] to repeat for swap partition:
+<ul>1. For 'First sector:', simply press enter to choose the default.</ul>
+<ul>2. For 'Size in sectors', enter 1GB (or as much/less space preferred) and press enter.</ul>
+<ul>3. For 'Hex code', type '8200' and press enter.</ul>
+<ul>4. For 'Enter new partition name', type 'Linux swap'.</ul></ul>
+<ul>Click on [Write] to apply changes and type 'yes' to confirm.</ul></div>
+<div><ul>d. To resize partitions instead, type `# cfdisk` and press [Resize] to resize partition. Press [Write] to apply these changes.</ul>
+<ul>e. Close the Terminal window.</ul></div>
   5. In the welcome window, click 'Launch installer' to launch the installer.
-  4. Choose your timezone, keyboard layout and language
-  5. Partition your device performing the following:
-    a. Click on the 'Erase disk' option.
-    b. Click on the 'Encrypt system'
+  6. Choose your timezone, keyboard layout and language
+  7. Partition your device performing the following:
+<div><ul>a. Click on the 'Erase disk' option.</ul>
+<ul>b. Click on the 'Encrypt system'</ul>
