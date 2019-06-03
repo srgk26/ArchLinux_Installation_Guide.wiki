@@ -96,3 +96,56 @@ From this point onwards, all procedures remain exactly the same for Windows and 
   8. Once installation is complete, click 'Restart now' to reboot computer.
 
 ## Procedure 5: Installing Arch Linux from within Manjaro
+
+Similar to booting into the Manjaro installer USB, now boot into the newly created 'EFI' partition containing the Manjaro installation. Before seeing the main main however, there would first be a prompt asking for de-encryption passphrase before continue. Enter passphrase (*tip: reboot computer instead if passphrase is entered once wrongly*) and log into Manjaro.
+
+After logging into Manjaro, perform the following:
+
+  1. Type the following:
+
+```
+[user@pc ~]$ su ## Type root password to perform operations as root user
+[pc user]# pacman -S arch-install-scripts ## Install necessary functionalities to install Arch Linux
+[pc user]# fdisk -l ## Identify device for Arch Linux install.
+[pc user]# mkfs.ext4 /dev/sda4 ## Replace '4' with the number for Arch Linux partition, configuring partition into ext4 type file system.
+[pc user]# mount /dev/sda4 /mnt ## Mount Arch Linux partition onto /mnt
+[pc user]# nano /etc/pacman.d/mirrorlist ## Edit pacman mirror list from https://www.archlinux.org/mirrorlist/ to reflect appropriate mirrorlist for Arch Linux
+## Country : United_Kingdom
+Server = http://archlinux.uk.mirror.allworldit.com/archlinux/$repo/os/$arch
+Server = https://archlinux.uk.mirror.allworldit.com/archlinux/$repo/os/$arch
+Server = http://mirror.bytemark.co.uk/archlinux/$repo/os/$arch
+Server = https://mirror.bytemark.co.uk/archlinux/$repo/os/$arch
+Server = http://mirrors.manchester.m247.com/arch-linux/$repo/os/$arch
+Server = http://www.mirrorservice.org/sites/ftp.archlinux.org/$repo/os/$arch
+Server = https://www.mirrorservice.org/sites/ftp.archlinux.org/$repo/os/$arch
+Server = http://mirror.netweaver.uk/archlinux/$repo/os/$arch
+Server = https://mirror.netweaver.uk/archlinux/$repo/os/$arch
+Server = http://arch.serverspace.co.uk/arch/$repo/os/$arch
+Server = http://archlinux.mirrors.uk2.net/$repo/os/$arch
+Server = http://mirrors.ukfast.co.uk/sites/archlinux.org/$repo/os/$arch
+Server = https://mirrors.ukfast.co.uk/sites/archlinux.org/$repo/os/$arch
+
+[pc user]# pacstrap -i /mnt base base-devel vim gnome gnome-extra## Replace gnome/gnome-extra with your desktop environment of choice
+[pc user]# genfstab -U /mnt >> /mnt/etc/fstab ## Generate fstab
+[pc user]# arch-chroot /mnt ## Change root nto the Arch Linux root partition
+[root@pc /]# ln -sf /usr/share/zoneinfo/Europe/London /etc/localtime ## Change Europe/London to your location, setting location
+[root@pc /]# hwclock --systohc ## Set local timezone
+[root@pc /]# vim /etc/locale.gen ## Uncomment the languages desired
+en_GB.UTF-8 UTF-8
+
+[root@pc /]# locale-gen ## generate locales
+[root@pc /]# vim /etc/locale.conf ## Creating locale configuration file with your language of choice
+LANG=en_GB.UTF-8
+
+[root@pc /]# vim /etc/vconsole.conf ## If you would like to change keyboard layout
+KEYMAP=de-latin1 ## Example keyboard layout
+
+[root@pc /]# vim /etc/hostname ## Create hostname file for network configuration
+ArchLinux
+
+[root@pc /]# vim /etc/hosts ## Add matching entries
+127.0.0.1       localhost
+::1             localhost
+127.0.1.1       ArchLinux.localdomain   ArchLinux
+
+[root@pc /]# passwd ## Set root password
