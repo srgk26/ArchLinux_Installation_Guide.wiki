@@ -105,11 +105,11 @@ After logging into Manjaro, perform the following:
 
 ```
 [user@pc ~]$ su ## Type root password to perform operations as root user
-[pc user]# pacman -S arch-install-scripts ## Install necessary functionalities to install Arch Linux
+[pc user]# pacman -S arch-install-scripts vim ## Install necessary functionalities to install Arch Linux and vim text editor
 [pc user]# fdisk -l ## Identify device for Arch Linux install.
 [pc user]# mkfs.ext4 /dev/sda4 ## Replace '4' with the number for Arch Linux partition, configuring partition into ext4 type file system.
 [pc user]# mount /dev/sda4 /mnt ## Mount Arch Linux partition onto /mnt
-[pc user]# nano /etc/pacman.d/mirrorlist ## Edit pacman mirror list from https://www.archlinux.org/mirrorlist/ to reflect appropriate mirrorlist for Arch Linux
+[pc user]# vim /etc/pacman.d/mirrorlist ## Edit pacman mirror list from https://www.archlinux.org/mirrorlist/ to reflect appropriate mirrorlist for Arch Linux
 ## Country : United_Kingdom
 Server = http://archlinux.uk.mirror.allworldit.com/archlinux/$repo/os/$arch
 Server = https://archlinux.uk.mirror.allworldit.com/archlinux/$repo/os/$arch
@@ -125,7 +125,7 @@ Server = http://archlinux.mirrors.uk2.net/$repo/os/$arch
 Server = http://mirrors.ukfast.co.uk/sites/archlinux.org/$repo/os/$arch
 Server = https://mirrors.ukfast.co.uk/sites/archlinux.org/$repo/os/$arch
 
-[pc user]# pacstrap -i /mnt base base-devel vim gnome gnome-extra## Replace gnome/gnome-extra with your desktop environment of choice
+[pc user]# pacstrap -i /mnt base base-devel vim pacman-mirrors gnome gnome-extra## Replace gnome/gnome-extra with your desktop environment of choice
 [pc user]# genfstab -U /mnt >> /mnt/etc/fstab ## Generate fstab
 [pc user]# arch-chroot /mnt ## Change root nto the Arch Linux root partition
 [root@pc /]# ln -sf /usr/share/zoneinfo/Europe/London /etc/localtime ## Change Europe/London to your location, setting location
@@ -149,3 +149,8 @@ ArchLinux
 127.0.1.1       ArchLinux.localdomain   ArchLinux
 
 [root@pc /]# passwd ## Set root password
+[root@pc /]# systemctl enable gdm.service ## Activate Gnome desktop environment, where gdm is Gnome's display manager
+[root@pc /]# systemctl enable NetworkManager.service ## Activate network manager for Gnome
+[root@pc /]# exit
+[pc user]# pacman-mirrors --geoip && pacman -Syyu ## Return Manjaro's pacman mirrorlist 
+```
