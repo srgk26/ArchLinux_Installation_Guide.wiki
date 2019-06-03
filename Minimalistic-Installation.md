@@ -74,7 +74,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <ul>2. For 'Size in sectors', enter 300GB (or as much/less space preferred - minimum is 5GB) and press enter.</ul>
 <ul>3. For 'Hex code', simply press enter to choose the default.</ul>
 <ul>4. For 'Enter new partition name', type 'Arch Linux'.</ul></ul>
-<ul>Click on [New] to repeat for swap partition:
+<ul>Click on [New] to repeat for swap partition (swap partition is extra RAM for Linux systems):
 <ul>1. For 'First sector:', simply press enter to choose the default.</ul>
 <ul>2. For 'Size in sectors', enter 1GB (or as much/less space preferred) and press enter.</ul>
 <ul>3. For 'Hex code', type '8200' and press enter.</ul>
