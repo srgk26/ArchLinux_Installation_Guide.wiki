@@ -15,23 +15,20 @@ We will be installing Arch Linux on our systems by first installing Manjaro due 
   2. Now, we need to verify the ISO image with the GPG signature and create the Manjaro installer USB drive. Platform specific instructions are in:
 https://wiki.manjaro.org/index.php?title=Check_a_Downloaded_ISO_Image_For_Errors
 https://wiki.archlinux.org/index.php/USB_flash_installation_media
-
-Windows users, please refer to the website links above, applying it to Manjaro instead of Arch Linux.
-
-<div>For Mac OS X:
-<br>  3. Press cmd + spacebar to open spotlight. Type to open 'Terminal'
-<br>  4. Copy and paste:
+  3. Press cmd + spacebar to open spotlight. Type to open 'Terminal' ## For Mac users only. For Windows. please look in the links above.
+  4. Copy and paste: ## For Mac users only. For Windows. please look in the links above.
 
 *Note: Do not copy either the '$' or the '#' that comes in front of the code. $ signifies non-root user, # signifies root user. # at the end of code signifies comment character.*
-<br>
+
 ```
 $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" ## Install Homebrew package manager for OS X
 $ brew install coreutils ## Install coreutils package for the sha256sum command
 $ cd ~/Downloads ## Change directory to the downloads folder
 $ sha256sum  manjaro-xfce-0.8.1-x86_64.iso ## Change the manjaro ISO image file to the one you downloaded
 ```
-  5. Now insert your USB drive. Make sure it is empty, or empty it before continue. **The following steps WILL wipe away all content in your USB drive.** Cope and paste:
-<br>
+
+  5. Now insert your USB drive. Make sure it is empty, or empty it before continue. **The following steps WILL wipe away all content in your USB drive.** Cope and paste: ## For Mac users only. For Windows. please look in the links above.
+
 ```
 $ diskutil list ## Identify the USB drive
 $ diskutil unmountDisk /dev/disk2 ## Unmount the USB drive, replacing '2' with the disk number of your USB drive.
