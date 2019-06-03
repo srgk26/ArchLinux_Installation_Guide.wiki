@@ -33,7 +33,7 @@ https://wiki.archlinux.org/index.php/USB_flash_installation_media
 PCs-MacBook-Pro:~ user$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" ## Install Homebrew package manager for OS X
 PCs-MacBook-Pro:~ user$ brew install coreutils ## Install coreutils package for the sha256sum command
 PCs-MacBook-Pro:~ user$ cd ~/Downloads ## Change directory to the downloads folder
-PCs-MacBook-Pro:Downloads user$ sha256sum manjaro-xfce-0.8.1-x86_64.iso ## Replace the name of the Manjaro ISO image file with the one you downloaded
+PCs-MacBook-Pro:Downloads user$ sha256sum manjaro-gnome-18.0.4-stable-x86_64.iso ## Replace the name of the Manjaro ISO image file with the one you downloaded
 ```
 
   5. Now insert your USB drive. Make sure it is empty, or empty it before continue. **The following steps WILL wipe away all content in your USB drive.** To create a bootable USB device with the Manjaro installation live media, copy and paste:
@@ -41,7 +41,7 @@ PCs-MacBook-Pro:Downloads user$ sha256sum manjaro-xfce-0.8.1-x86_64.iso ## Repla
 ```
 PCs-MacBook-Pro:Downloads user$ diskutil list ## Identify the USB drive
 PCs-MacBook-Pro:Downloads user$ diskutil unmountDisk /dev/disk2 ## Unmount the USB drive, replacing '2' with the disk number of your USB drive.
-PCs-MacBook-Pro:Downloads user$ sudo dd if=./manjaro-xfce-0.8.1-x86_64.iso of=/dev/rdisk2 bs=1m ## Transfer iso image to USB drive, replacing '2' with the disk number of your USB drive and the name of the Manjaro ISO image file to the one you downloaded. Requires root password.
+PCs-MacBook-Pro:Downloads user$ sudo dd if=./manjaro-gnome-18.0.4-stable-x86_64.iso of=/dev/rdisk2 bs=1m ## Transfer iso image to USB drive, replacing '2' with the disk number of your USB drive and the name of the Manjaro ISO image file to the one you downloaded. Requires root password.
 ```
 
 Now the ISO image has been copied into your USB drive.
