@@ -65,12 +65,12 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <ul>a. Type <code># cgdisk /dev/sda</code>. This will open a menu showing all partitions for device 'sda'. This tool will enable you to delete and create new partitions. Note the partition number for the partition named 'To-delete' that we created earlier in procedure 1.</ul>
 <ul>b. Use the arrow keys to click on [delete] to delete that partition. This creates free space over that partition.</ul>
 <ul>c. Over the free space, click on [New] and perform the following:
-<ul>For Manjaro:
+<ul>For 'Manjaro' partition:
 <ul>1. For 'First sector:', simply press enter to choose the default.</ul>
 <ul>2. For 'Size in sectors', enter 5GB (or as much space preferred - minimum is 5GB) and press enter.</ul>
 <ul>3. For 'Hex code', simply press enter to choose the default.</ul>
 <ul>4. For 'Enter new partition name', type 'Manjaro'.</ul></ul>
-<ul>Click on [New] to repeat for Arch Linux:
+<ul>Click on [New] to repeat for 'Arch Linux' partition:
 <ul>1. For 'First sector:', simply press enter to choose the default.</ul>
 <ul>2. For 'Size in sectors', enter 300GB (or as much/less space preferred - minimum is 5GB) and press enter.</ul>
 <ul>3. For 'Hex code', simply press enter to choose the default.</ul>
