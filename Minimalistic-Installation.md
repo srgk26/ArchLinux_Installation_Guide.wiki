@@ -11,7 +11,7 @@ Unfortunately, this procedure applies only for Mac OS X systems. For Windows OS,
 For Mac OS X:
   1. Press cmd + spacebar to open spotlight. Type to open 'Disk Utility'
   2. From the Disk Utility toolbar, click the 'View' button, and then select the 'Show All Devices' item from the dropdown menu.
-  3. Click the main device of the computer to install Linux in. This would usually be disk1. Click on the 'Partition' tab. Click the '+' button and select size (as much as desired). Type 'To-delete' under Name. Select 'Apple File System (APFS)' as the Format. Click 'Apple' to partition the disk.
+  3. Click the main device of the computer to install Linux in. This would usually be disk0. Click on the 'Partition' tab. Click the '+' button and select size (as much as desired). Type 'To-delete' under Name. Select 'APFS' as the Format. Click 'Apply' to partition the disk.
 
 ## Procedure 2: Create ***Manjaro*** Installer USB drive
 
