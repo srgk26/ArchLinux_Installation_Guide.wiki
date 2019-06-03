@@ -157,7 +157,7 @@ ArchLinux
 [pc user]# reboot ## system reboot
 ```
 
-Upon reboot, Click on the same EFI partition as for Manjaro, type the password for decryption, and select Arch Linux in the grub menu to boot into.
+Upon reboot, Click on the same EFI partition as for Manjaro, type the password for decryption, and select Arch Linux in the grub menu to boot.
 
 The procedure above makes use of the already installed grub bootloader by Manjaro. If you would like to use systemd-boot instead, perform these additional steps:
 
@@ -165,15 +165,15 @@ The procedure above makes use of the already installed grub bootloader by Manjar
 [pc user]# cgdisk /dev/sda ## Create a 512MB EFI partition (Hex code: EF00) named 'Arch Linux EFI Partition'
 [pc user]# mkfs.vfat /dev/sda6 ## Replacing '6' with number for Arch Linux EFI Partition, configuring partition into vfat32 file system
 [pc user]# mkdir /mnt/boot
-[pc user]# mount /dev/sda6 /mnt/boot ## Replacing '6' with number for Arch Linux EFI Partition
+[pc user]# mount /dev/sda6 /mnt/boot ## Replacing '6' with number for Arch Linux EFI Partition, mounting EFI partition
 ### After arch-chroot into Arch Linux root partition
 [root@pc /]# bootctl-install ## Installing systemd-boot bootloader
-[root@pc /]# vim /boot/loader/loader.conf
+[root@pc /]# vim /boot/loader/loader.conf ## Edit Arch Linux EFI boot loader configuration
 default arch
 timeout 5
 
 [root@pc /]# mkdir /boot/loader/entries
-[root@pc /]# vim /boot/loader/entries/arch.conf
+[root@pc /]# vim /boot/loader/entries/arch.conf ## Edit Arch Linux EFI boot loader configuration
 title Arch Linux
 linux /vmlinuz-linux
 initrd /initramfs-linux.img
@@ -181,4 +181,21 @@ options root=PARTUUID=<insert UUID of sda4 here without quotation marks> rw
 
 *tip: In vim, press esc + `:r! blkid` to get blkid*
 ### Continue with the remaining procedures
+```
+
+Log into Arch Linux Gnome desktop with:
+username: root
+password: *your password*
+
+Then perform the following to add users and grant them sudo access:
+  1. Open account settings from the top right corner of the screen. Add users (standard or administrator) and passwords.
+  2. Add users to the sudoers file to give them root permission:
+
+```
+[root@pc /]# vim /etc/sudoers ## Edit sudoers file
+### Add individual users just below `root ALL=(ALL) ALL` by adding the following:
+user ALL=(ALL) ALL
+
+### Otherwise add all administrative users to sudoers list by uncommenting the following:
+%wheel ALL=(ALL) ALL
 ```
