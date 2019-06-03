@@ -58,7 +58,7 @@ When all the bootable devices are displayed, click to open the bootable USB devi
 From this point onwards, all procedures remain exactly the same for Windows and Mac systems as all operations will now be run under Linux.
 
   1. Enter Manjaro live environment.
-  2. Click 'Menu' toolbar at the top-left corner of the screen --> open 'Settings' --> enable WiFi --> exit.
+  2. Click 'Menu' toolbar at the top-left corner of the screen --> open 'Settings' --> enable WiFi   --> exit.
   3. Open 'Terminal' from the sidebar and type `# lsblk` to view all devices. Identify the device where Manjaro will be installed. This is usually 'sda'.
   4. The following steps will be used to partition the device for Manjaro and Arch Linux:
 <div>
