@@ -48,7 +48,7 @@ Now the ISO image has been copied into your USB drive.
 
 ## Procedure 3: Reboot your computer
 
-Now restart and boot your computer to show all bootable devices available. For Macbooks, this is done by holding doen the 'options' key while restarting. For other laptops, please refer to your specific hardware instructions.
+Now restart and boot your computer to show all bootable devices available. For Macbooks, this is done by holding down the 'options' key while restarting. For other laptops, please refer to your specific hardware instructions.
 
 When all the bootable devices are displayed, click to open the bootable USB device.
 
