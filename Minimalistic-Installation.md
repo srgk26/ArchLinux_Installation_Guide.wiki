@@ -17,7 +17,7 @@ For Mac OS X:
 
 We will be installing Arch Linux on our systems by first installing Manjaro due to the much simpler installation that Manjaro installation provides, yet similar to Arch Linux. This will bypass problems in non-detection of WiFi during direct Arch Linux installation and easier installation of bootloader at the end.
 
-  1. Go to https://manjaro.org/download/ --> choose your desktop environment --> download **both** the ISO image and the GPG signature to your downloads folder.
+  1. Go to https://manjaro.org/download/ --> choose your desktop environment --> download the ISO image file to your downloads folder.
   2. Now, we need to verify the ISO image with the GPG signature and create the Manjaro installer USB drive. Platform specific instructions are in:
 https://wiki.manjaro.org/index.php?title=Check_a_Downloaded_ISO_Image_For_Errors
 https://wiki.archlinux.org/index.php/USB_flash_installation_media
