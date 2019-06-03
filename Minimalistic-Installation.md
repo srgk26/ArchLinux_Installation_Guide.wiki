@@ -199,3 +199,5 @@ user ALL=(ALL) ALL
 ### Otherwise add all administrative users to sudoers list by uncommenting the following:
 %wheel ALL=(ALL) ALL
 ```
+
+It is best not to use Arch Linux from a root account. Therefore, you are strongly advised to keep actions from the root account to a minimum and switch over to your user account instead.
