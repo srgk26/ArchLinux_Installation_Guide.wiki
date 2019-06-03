@@ -173,7 +173,8 @@ The procedure above makes use of the already installed grub bootloader by Manjar
 [pc user]# mkfs.vfat /dev/sda6 ## Replacing '6' with number for Arch Linux EFI Partition, configuring partition into vfat32 file system
 [pc user]# mkdir /mnt/boot
 [pc user]# mount /dev/sda6 /mnt/boot ## Replacing '6' with number for Arch Linux EFI Partition, mounting EFI partition
-### After arch-chroot into Arch Linux root partition
+
+### After arch-chroot into Arch Linux root partition:
 [root@pc /]# bootctl-install ## Installing systemd-boot bootloader
 [root@pc /]# vim /boot/loader/loader.conf ## Edit Arch Linux EFI boot loader configuration
 default arch
