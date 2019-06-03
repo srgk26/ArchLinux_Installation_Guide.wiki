@@ -78,9 +78,16 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <ul>4. For 'Enter new partition name', type 'Linux swap'.</ul></ul>
 <ul>Click on [Write] to apply changes and type 'yes' to confirm.</ul></div>
 <div><ul>d. To resize partitions instead, type `# cfdisk` and press [Resize] to resize partition. Press [Write] to apply these changes.</ul>
-<ul>e. Close the Terminal window.</ul></div>
+<ul>e. Type the following to activate the swap partition:
+
+```
+# mkswap /dev/sda5 ##Replace '5' with the number for the Linux swap partition
+# swapon /dev/sda5 ##Replace '5' with the number for the Linux swap partition
+```
+<ul>f. Close the Terminal window.</ul></div>
   5. In the welcome window, click 'Launch installer' to launch the installer.
   6. Choose your timezone, keyboard layout and language
   7. Partition your device performing the following:
 <div><ul>a. Click on the 'Erase disk' option.</ul>
-<ul>b. Click on the 'Encrypt system'</ul>
+<ul>b. Click on the 'Encrypt system'. Enter your passphrase used to unlock the encryption.</ul>
+<ul>c. Select the 'Manjaro' disk to install Manjaro in.</ul>
