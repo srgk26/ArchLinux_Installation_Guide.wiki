@@ -81,13 +81,18 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <ul>e. Type the following to activate the swap partition:
 
 ```
-# mkswap /dev/sda5 ##Replace '5' with the number for the Linux swap partition
-# swapon /dev/sda5 ##Replace '5' with the number for the Linux swap partition
+# mkswap /dev/sda5 ## Replace '5' with the number for the Linux swap partition
+# swapon /dev/sda5 ## Replace '5' with the number for the Linux swap partition
 ```
 <ul>f. Close the Terminal window.</ul></div>
   5. In the welcome window, click 'Launch installer' to launch the installer.
   6. Choose your timezone, keyboard layout and language
   7. Partition your device performing the following:
-<div><ul>a. Click on the 'Erase disk' option.</ul>
+<div><ul>a. Click on the 'Replace a partition' option.</ul>
 <ul>b. Click on the 'Encrypt system'. Enter your passphrase used to unlock the encryption.</ul>
 <ul>c. Select the 'Manjaro' disk to install Manjaro in.</ul>
+<ul>d. Click next. Create username and password to log into Manjaro account. Also select the option for 'Use the same password for the administrator account'. Otherwise, create a new password for the root account.</ul>
+<ul>e. Click next. **Check all details very carefully**,especially so a wrong partition is not selected to be erased. Click 'Install'.</ul></div>
+  8. Once installation is complete, click 'Restart now' to reboot computer.
+
+## Procedure 5: Installing Arch Linux from within Manjaro
