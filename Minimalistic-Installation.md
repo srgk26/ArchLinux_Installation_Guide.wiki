@@ -152,5 +152,9 @@ ArchLinux
 [root@pc /]# systemctl enable gdm.service ## Activate Gnome desktop environment, where gdm is Gnome's display manager
 [root@pc /]# systemctl enable NetworkManager.service ## Activate network manager for Gnome
 [root@pc /]# exit
-[pc user]# pacman-mirrors --geoip && pacman -Syyu ## Return Manjaro's pacman mirrorlist 
+[pc user]# pacman-mirrors --geoip && pacman -Syyu ## Return Manjaro's pacman mirrorlist
+[pc user]# update-grub ## Updates current grub bootloader to look for newly installed Arch Linux OS using os-prober and add it to /boot/grub/grub.cfg
+[pc user]# umount -R /mnt
+### If you would like to change the ordering of the entries displayed on the grub main menu upon reboot, manually rearrange 'menyentry ...' in /boot/grub/grub.cfg
+[pc user]# reboot
 ```
