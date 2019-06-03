@@ -61,7 +61,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
   3. Open 'Terminal' from the sidebar and type `# lsblk` to view all devices. Identify the device where Manjaro will be installed. This is usually 'sda'.
   4. The following steps will be used to partition the device for Manjaro and Arch Linux:
 <div>
-<ul>a. Type `# cgdisk /dev/sda`. This will open a menu showing all partitions for device 'sda'. This tool will enable you to delete and create new partitions. Note the partition number for the partition named 'To-delete' that we created earlier in procedure 1.</ul>
+<ul>a. Type <code># cgdisk /dev/sda</code>. This will open a menu showing all partitions for device 'sda'. This tool will enable you to delete and create new partitions. Note the partition number for the partition named 'To-delete' that we created earlier in procedure 1.</ul>
 <ul>b. Use the arrow keys to click on [delete] to delete that partition. This creates free space over that partition.</ul>
 <ul>c. Over the free space, click on [New] and perform the following:
 <ul>For Manjaro:
