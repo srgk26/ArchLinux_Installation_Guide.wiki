@@ -80,7 +80,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <ul>3. For 'Hex code', type '8200' and press enter.</ul>
 <ul>4. For 'Enter new partition name', type 'Linux swap'.</ul></ul>
 <ul>Click on [Write] to apply changes and type 'yes' to confirm.</ul></div>
-<div><ul>d. To resize partitions instead, type `# cfdisk` and press [Resize] to resize partition. Press [Write] to apply these changes.</ul>
+<div><ul>d. To resize partitions instead, type <code># cfdisk</code> and press [Resize] to resize partition. Press [Write] to apply these changes.</ul>
 <ul>e. Type the following to activate the swap partition:
 
 ```
@@ -95,7 +95,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <ul>b. Click on the 'Encrypt system'. Enter your passphrase used to unlock the encryption.</ul>
 <ul>c. Select the 'Manjaro' disk to install Manjaro in.</ul>
 <ul>d. Click next. Create username and password to log into Manjaro account. Also select the option for 'Use the same password for the administrator account'. Otherwise, create a new password for the root account.</ul>
-<ul>e. Click next. **Check all details very carefully**,especially so a wrong partition is not selected to be erased. Click 'Install'.</ul></div>
+<ul>e. Click next. <strong>Check all details very carefully</strong>,especially so a wrong partition is not selected to be erased. Click 'Install'.</ul></div>
   8. Once installation is complete, click 'Restart now' to reboot computer.
 
 ## Procedure 5: Installing Arch Linux from within Manjaro
