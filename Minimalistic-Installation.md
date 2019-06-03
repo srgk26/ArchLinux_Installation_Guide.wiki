@@ -25,7 +25,7 @@ https://wiki.archlinux.org/index.php/USB_flash_installation_media
 <strong>The following are for Mac OS X systems only. For Windows, kindly look in the links above.</strong>
 
   3. Press cmd + spacebar to open spotlight. Type to open 'Terminal'.
-  4. Copy and paste:
+  4. To check the GPG signature of the ISO image, copy and paste:
 
 *Note: Do not copy either the '$' or the '#' that comes in front of the code. $ signifies non-root user, # signifies root user. # at the end of code signifies comment character.*
 
@@ -36,7 +36,7 @@ $ cd ~/Downloads ## Change directory to the downloads folder
 $ sha256sum  manjaro-xfce-0.8.1-x86_64.iso ## Change the manjaro ISO image file to the one you downloaded
 ```
 
-  5. Now insert your USB drive. Make sure it is empty, or empty it before continue. **The following steps WILL wipe away all content in your USB drive.** Cope and paste: ## For Mac users only. For Windows. please look in the links above.
+  5. Now insert your USB drive. Make sure it is empty, or empty it before continue. **The following steps WILL wipe away all content in your USB drive.** To create a bootable USB device with the Manjaro installation live media, copy and paste:
 
 ```
 $ diskutil list ## Identify the USB drive
