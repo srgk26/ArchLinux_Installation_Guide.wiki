@@ -188,8 +188,8 @@ options root=PARTUUID=<insert UUID of sda4 here without quotation marks> rw
 ```
 
 Log into Arch Linux Gnome desktop with:
-username: root
-password: *your password*
+<ul>username: root</ul>
+<ul>password: *your password*</ul>
 
 Then perform the following to add users and grant them sudo access:
   1. Open account settings from the top right corner of the screen. Add users (standard or administrator) and passwords.
