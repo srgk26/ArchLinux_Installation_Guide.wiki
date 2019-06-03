@@ -184,15 +184,14 @@ timeout 5
 title Arch Linux
 linux /vmlinuz-linux
 initrd /initramfs-linux.img
-options root=PARTUUID=<insert PARTUUID of sda4 here without quotation marks> rw 
+options root=PARTUUID=<insert PARTUUID of sda4 here without quotation marks> rw ## tip: In vim, press esc + `:r! blkid` to get blkid
 
-### tip: In vim, press esc + `:r! blkid` to get blkid
 ### Continue with the remaining procedures from above.
 ```
 
 Log into Arch Linux Gnome desktop with:
 <ul>username: root</ul>
-<ul>password: *your password*</ul>
+<ul>password: <i>your password</i></ul>
 
 Then perform the following to add users and grant them sudo access:
   1. Open account settings from the top right corner of the screen. Add users (standard or administrator) and passwords.
