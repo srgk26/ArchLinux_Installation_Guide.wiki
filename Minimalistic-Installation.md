@@ -159,10 +159,14 @@ ArchLinux
 
 Upon reboot, Click on the same EFI partition as for Manjaro, type the password for decryption, and select Arch Linux in the grub menu to boot.
 
-The procedure above makes use of the already installed grub bootloader by Manjaro. If you would like to use systemd-boot instead, perform these additional steps:
+The procedure above makes use of the already installed grub bootloader by Manjaro. If you would like to use encrypted systemd-boot EFI boot partition instead, perform these additional steps:
 
 ```
 [pc user]# cgdisk /dev/sda ## Create a 512MB EFI partition (Hex code: EF00) named 'Arch Linux EFI Partition'
+[pc user]# cryptsetup -yv luksFormat /dev/sda4 ## Encrypting Arch Linux Partition, type password used for decryption
+[pc user]# cryptsetup luksOpen /dev/sda4 cryptroot ## Decrypt and open Arch Linux Partition
+[pc user]# mkfs.ext4 /dev/mapper/cryptroot
+[pc user]# mount /dev/mapper/cryptroot /mnt
 [pc user]# mkfs.vfat /dev/sda6 ## Replacing '6' with number for Arch Linux EFI Partition, configuring partition into vfat32 file system
 [pc user]# mkdir /mnt/boot
 [pc user]# mount /dev/sda6 /mnt/boot ## Replacing '6' with number for Arch Linux EFI Partition, mounting EFI partition
