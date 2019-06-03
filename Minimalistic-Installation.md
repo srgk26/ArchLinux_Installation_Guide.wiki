@@ -186,8 +186,8 @@ linux /vmlinuz-linux
 initrd /initramfs-linux.img
 options root=PARTUUID=<insert PARTUUID of sda4 here without quotation marks> rw 
 
-*tip: In vim, press esc + `:r! blkid` to get blkid*
-### Continue with the remaining procedures
+### tip: In vim, press esc + `:r! blkid` to get blkid
+### Continue with the remaining procedures from above.
 ```
 
 Log into Arch Linux Gnome desktop with:
