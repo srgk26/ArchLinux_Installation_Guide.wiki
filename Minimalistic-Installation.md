@@ -30,18 +30,18 @@ https://wiki.archlinux.org/index.php/USB_flash_installation_media
 *Note: Do not copy either the '$' or the '#' that comes in front of the code. $ signifies non-root user, # signifies root user. # at the end of code signifies comment character.*
 
 ```
-$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" ## Install Homebrew package manager for OS X
-$ brew install coreutils ## Install coreutils package for the sha256sum command
-$ cd ~/Downloads ## Change directory to the downloads folder
-$ sha256sum  manjaro-xfce-0.8.1-x86_64.iso ## Change the manjaro ISO image file to the one you downloaded
+PCs-MacBook-Pro:~ user$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" ## Install Homebrew package manager for OS X
+PCs-MacBook-Pro:~ user$ brew install coreutils ## Install coreutils package for the sha256sum command
+PCs-MacBook-Pro:~ user$ cd ~/Downloads ## Change directory to the downloads folder
+PCs-MacBook-Pro:~ user$ sha256sum  manjaro-xfce-0.8.1-x86_64.iso ## Change the manjaro ISO image file to the one you downloaded
 ```
 
   5. Now insert your USB drive. Make sure it is empty, or empty it before continue. **The following steps WILL wipe away all content in your USB drive.** To create a bootable USB device with the Manjaro installation live media, copy and paste:
 
 ```
-$ diskutil list ## Identify the USB drive
-$ diskutil unmountDisk /dev/disk2 ## Unmount the USB drive, replacing '2' with the disk number of your USB drive.
-$ sudo dd if=path/to/arch.iso of=/dev/rdisk2 bs=1m ## Transfer iso image to USB drive, replacing '2' with the disk number of your USB drive. Requires root password.
+PCs-MacBook-Pro:~ user$ diskutil list ## Identify the USB drive
+PCs-MacBook-Pro:~ user$ diskutil unmountDisk /dev/disk2 ## Unmount the USB drive, replacing '2' with the disk number of your USB drive.
+PCs-MacBook-Pro:~ user$ sudo dd if=path/to/arch.iso of=/dev/rdisk2 bs=1m ## Transfer iso image to USB drive, replacing '2' with the disk number of your USB drive. Requires root password.
 ```
 
 Now the ISO image has been copied into your USB drive.
