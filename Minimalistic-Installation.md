@@ -21,8 +21,11 @@ We will be installing Arch Linux on our systems by first installing Manjaro due 
   2. Now, we need to verify the ISO image with the GPG signature and create the Manjaro installer USB drive. Platform specific instructions are in:
 https://wiki.manjaro.org/index.php?title=Check_a_Downloaded_ISO_Image_For_Errors
 https://wiki.archlinux.org/index.php/USB_flash_installation_media
-  3. Press cmd + spacebar to open spotlight. Type to open 'Terminal' ## For Mac users only. For Windows. please look in the links above.
-  4. Copy and paste: ## For Mac users only. For Windows. please look in the links above.
+
+<strong>The following are for Mac OS X systems only. For Windows, kindly look in the links above.</strong>
+
+  3. Press cmd + spacebar to open spotlight. Type to open 'Terminal'.
+  4. Copy and paste:
 
 *Note: Do not copy either the '$' or the '#' that comes in front of the code. $ signifies non-root user, # signifies root user. # at the end of code signifies comment character.*
 
