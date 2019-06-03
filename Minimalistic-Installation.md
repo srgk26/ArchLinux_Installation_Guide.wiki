@@ -99,9 +99,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 
 Similar to booting into the Manjaro installer USB, now boot into the newly created 'EFI' partition containing the Manjaro installation. Before seeing the main main however, there would first be a prompt asking for de-encryption passphrase before continue. Enter passphrase (*tip: reboot computer instead if passphrase is entered once wrongly*) and log into Manjaro.
 
-After logging into Manjaro, perform the following:
-
-  1. Type the following:
+After logging into Manjaro, type the following:
 
 ```
 [user@pc ~]$ su ## Type root password to perform operations as root user
@@ -154,7 +152,33 @@ ArchLinux
 [root@pc /]# exit
 [pc user]# pacman-mirrors --geoip && pacman -Syyu ## Return Manjaro's pacman mirrorlist
 [pc user]# update-grub ## Updates current grub bootloader to look for newly installed Arch Linux OS using os-prober and add it to /boot/grub/grub.cfg
-[pc user]# umount -R /mnt
-### If you would like to change the ordering of the entries displayed on the grub main menu upon reboot, manually rearrange 'menyentry ...' in /boot/grub/grub.cfg
-[pc user]# reboot
+[pc user]# umount -R /mnt ## unmount Arch Linux partition
+### If you would like to change the ordering of the entries displayed on the grub main menu upon reboot, manually rearrange 'menuentry ...' in /boot/grub/grub.cfg
+[pc user]# reboot ## system reboot
+```
+
+Upon reboot, Click on the same EFI partition as for Manjaro, type the password for decryption, and select Arch Linux in the grub menu to boot into.
+
+The procedure above makes use of the already installed grub bootloader by Manjaro. If you would like to use systemd-boot instead, perform these additional steps:
+
+```
+[pc user]# cgdisk /dev/sda ## Create a 512MB EFI partition (Hex code: EF00) named 'Arch Linux EFI Partition'
+[pc user]# mkfs.vfat /dev/sda6 ## Replacing '6' with number for Arch Linux EFI Partition, configuring partition into vfat32 file system
+[pc user]# mkdir /mnt/boot
+[pc user]# mount /dev/sda6 /mnt/boot ## Replacing '6' with number for Arch Linux EFI Partition
+### After arch-chroot into Arch Linux root partition
+[root@pc /]# bootctl-install ## Installing systemd-boot bootloader
+[root@pc /]# vim /boot/loader/loader.conf
+default arch
+timeout 5
+
+[root@pc /]# mkdir /boot/loader/entries
+[root@pc /]# vim /boot/loader/entries/arch.conf
+title Arch Linux
+linux /vmlinuz-linux
+initrd /initramfs-linux.img
+options root=PARTUUID=<insert UUID of sda4 here without quotation marks> rw 
+
+*tip: In vim, press esc + `:r! blkid` to get blkid*
+### Continue with the remaining procedures
 ```
