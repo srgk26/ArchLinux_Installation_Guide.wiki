@@ -206,4 +206,4 @@ user ALL=(ALL) ALL ## Replace user with the username
 Tips:
   1. While a user added to the sudoers file will be able to make sudo commands using the user's password, root password is required to access the root account or when typing `su`.
   2. Unless root, a sudoer making system wide changes (e.g. `systemctl enable x.service`) will require all other admin users' passwords too.
-  3. It is best not to use Arch Linux from a root account. Therefore, you are strongly advised to keep actions from the root account to a minimum and switch over to your user account instead.
+  3. It is best advised to keep actions as a root user to a minimum and switch over to your user account instead.
