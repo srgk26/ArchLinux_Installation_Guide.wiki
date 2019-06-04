@@ -103,7 +103,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <ul>c. Select the 'Manjaro' disk to install Manjaro in.</ul>
 <ul>d. Click next. Create username and password to log into Manjaro account. Also select the option for 'Use the same password for the administrator account'. Otherwise, create a new password for the root account.</ul>
 <ul>e. Click next. <strong>Check all details very carefully</strong>,especially so a wrong partition is not selected to be erased. Click 'Install'.</ul></div>
-  8. Once installation is complete, click 'Restart now' to reboot computer.
+  6. Once installation is complete, click 'Restart now' to reboot computer.
 
 ## Procedure 5: Installing Arch Linux from within Manjaro
 
