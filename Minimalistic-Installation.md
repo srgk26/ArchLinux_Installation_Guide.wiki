@@ -201,7 +201,7 @@ Then perform the following to add users and grant them sudo access:
 ```
 [root@pc /]# vim /etc/sudoers ## Edit sudoers file
 ### Add individual users just below `root ALL=(ALL) ALL` by adding the following:
-<i>user</i> ALL=(ALL) ALL ## Replace <i>user</i> with the username
+user ALL=(ALL) ALL ## Replace user with the username
 ```
 Tips:
   1. While a user added to the sudoers file will be able to make sudo commands using the user's password, root password is required to access the root account or when typing `su`.
