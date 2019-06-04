@@ -151,8 +151,7 @@ ArchLinux
 127.0.1.1       ArchLinux.localdomain   ArchLinux
 
 [root@pc /]# passwd ## Set root password
-[root@pc /]# systemctl enable gdm.service ## Activate Gnome desktop environment, where gdm is Gnome's display manager
-[root@pc /]# systemctl enable NetworkManager.service ## Activate network manager for Gnome
+[root@pc /]# systemctl enable gdm.service NetworkManager.service ## Activate Gnome desktop environment, where gdm is Gnome's display manager, and the network manager for gnome
 [root@pc /]# exit
 [pc user]# pacman-mirrors --geoip && pacman -Syyu ## Return Manjaro's pacman mirrorlist
 [pc user]# update-grub ## Updates current grub bootloader to look for newly installed Arch Linux OS using os-prober and add it to /boot/grub/grub.cfg
@@ -202,10 +201,9 @@ Then perform the following to add users and grant them sudo access:
 ```
 [root@pc /]# vim /etc/sudoers ## Edit sudoers file
 ### Add individual users just below `root ALL=(ALL) ALL` by adding the following:
-user ALL=(ALL) ALL
-
-### Otherwise add all administrative users to sudoers list by uncommenting the following:
-%wheel ALL=(ALL) ALL
+<i>user</i> ALL=(ALL) ALL ## Replace <i>user</i> with the username
 ```
-
-It is best not to use Arch Linux from a root account. Therefore, you are strongly advised to keep actions from the root account to a minimum and switch over to your user account instead.
+Tips:
+  1. While a user added to the sudoers file will be able to make sudo commands using the user's password, root password is required to access the root account or when typing `su`.
+  2. Unless root, a sudoer making system wide changes (e.g. `systemctl enable x.service`) will require all other admin users' passwords too.
+  3. It is best not to use Arch Linux from a root account. Therefore, you are strongly advised to keep actions from the root account to a minimum and switch over to your user account instead.
