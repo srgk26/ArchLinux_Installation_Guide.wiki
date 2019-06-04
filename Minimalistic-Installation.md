@@ -125,7 +125,7 @@ Server = https://www.mirrorservice.org/sites/ftp.archlinux.org/$repo/os/$arch
 Server = https://mirror.netweaver.uk/archlinux/$repo/os/$arch
 Server = https://mirrors.ukfast.co.uk/sites/archlinux.org/$repo/os/$arch
 
-[pc user]# pacstrap -i /mnt base base-devel vim gnome gnome-extra broadcom-wl## Replace gnome/gnome-extra with your desktop environment of choice
+[pc user]# pacstrap -i /mnt base base-devel vim gnome gnome-extra broadcom-wl ## Replace gnome/gnome-extra with your desktop environment of choice
 ### During the installation of gnome-extra packages, I chose only these selections (avoiding all games): 1-4 7-8 10 14 17 21 25-26 29 31-34
 [pc user]# genfstab -U /mnt >> /mnt/etc/fstab ## Generate fstab
 [pc user]# arch-chroot /mnt ## Change root into the Arch Linux root partition
