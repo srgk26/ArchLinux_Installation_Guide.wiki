@@ -57,38 +57,44 @@ When all the bootable devices are displayed, click to open the bootable USB devi
 
 From this point onwards, all procedures remain exactly the same for Windows and Mac systems as all operations will now be run under Linux.
 
-  1. Enter Manjaro live environment.
-  2. Click 'Menu' toolbar at the top-left corner of the screen --> open 'Settings' --> enable WiFi --> exit.
-  3. Open 'Terminal' from the sidebar and type `# lsblk` to view all devices. Identify the device where Manjaro will be installed. This is usually 'sda'.
-  4. The following steps will be used to partition the device for Manjaro and Arch Linux:
+  1. Enter Manjaro live environment by navigating to the "Boot: Manjaro.x86_64 gnome" option and press enter.
+  2. Click 'Menu' toolbar at the top-left corner of the screen --> open 'Settings' --> connect to WiFi --> exit.
+  3. Open 'Terminal' from the sidebar. Type the following:
+
+```
+[manjaro@manjaro-gnome ~]$ su ## Change to root user
+[manjaro-gnome manjaro]# lsblk ## View all devices. Identify the device where Manjaro will be installed. This is usually 'sda'.
+[manjaro-gnome manjaro]# cgdisk /dev/sda ## Shows all partitions for device 'sda', with options to add/delete/change partitions. Follow the instructions provided below.
+```
+
+  4. The following steps will be used to partition the device for Manjaro, Arch Linux and swap partition:
 <div>
-<ul>a. Type <code># cgdisk /dev/sda</code>. This will open a menu showing all partitions for device 'sda'. This tool will enable you to delete and create new partitions. Note the partition number for the partition named 'To-delete' that we created earlier in procedure 1.</ul>
-<ul>b. Use the arrow keys to click on [delete] to delete that partition. This creates free space over that partition.</ul>
-<ul>c. Over the free space, click on [New] and perform the following:
-<ul>For 'Manjaro' partition:
+<ul>a. Use the arrow keys to navigate to the partition named 'To-delete' and click on [delete] to delete that partition. This creates free space over that partition.</ul>
+<ul>b. Over the free space, perform the following:
+<ul>click on [New] and perform the following for 'Manjaro' partition:
 <ul>1. For 'First sector:', simply press enter to choose the default.</ul>
 <ul>2. For 'Size in sectors', enter 5GB (or as much space preferred - minimum is 5GB) and press enter.</ul>
 <ul>3. For 'Hex code', simply press enter to choose the default.</ul>
 <ul>4. For 'Enter new partition name', type 'Manjaro'.</ul></ul>
-<ul>Click on [New] to repeat for 'Arch Linux' partition:
+<ul>Click on [New] on the remaining free space to repeat for 'Arch Linux' partition:
 <ul>1. For 'First sector:', simply press enter to choose the default.</ul>
 <ul>2. For 'Size in sectors', enter 300GB (or as much/less space preferred - minimum is 5GB) and press enter.</ul>
 <ul>3. For 'Hex code', simply press enter to choose the default.</ul>
 <ul>4. For 'Enter new partition name', type 'Arch Linux'.</ul></ul>
-<ul>Click on [New] to repeat for swap partition (i.e. extra RAM for Linux systems):
+<ul>Click on [New] on the remaining free space to repeat for swap partition (i.e. extra RAM for Linux systems):
 <ul>1. For 'First sector:', simply press enter to choose the default.</ul>
 <ul>2. For 'Size in sectors', enter 1GB (or as much/less space preferred) and press enter.</ul>
 <ul>3. For 'Hex code', type '8200' and press enter.</ul>
 <ul>4. For 'Enter new partition name', type 'Linux swap'.</ul></ul>
 <ul>Click on [Write] to apply changes and type 'yes' to confirm.</ul></div>
-<div><ul>d. To resize partitions instead, type <code># cfdisk</code> and press [Resize] to resize partition. Press [Write] to apply these changes.</ul>
-<ul>e. Type the following to activate the swap partition:
+<div><ul>c. To resize partitions instead, type <code>[manjaro-gnome manjaro]# cfdisk</code> and press [Resize] to resize partition. Press [Write] to apply these changes.</ul>
+<ul>d. Type the following to activate the swap partition:
 
 ```
-# mkswap /dev/sda5 ## Replace '5' with the number for the Linux swap partition
-# swapon /dev/sda5 ## Replace '5' with the number for the Linux swap partition
+[manjaro-gnome manjaro]# mkswap /dev/sda5 ## Replace '5' with the number for the Linux swap partition
+[manjaro-gnome manjaro]# swapon /dev/sda5 ## Replace '5' with the number for the Linux swap partition
 ```
-<ul>f. Close the Terminal window.</ul></div>
+<ul>e. Close the Terminal window.</ul></div>
   5. In the welcome window, click 'Launch installer' to launch the installer.
   6. Choose your timezone, keyboard layout and language
   7. Partition your device performing the following:
