@@ -211,8 +211,9 @@ User account tips:
 Arch Linux tips:
   1. Arch Linux being a rolling release distribution, it is important to update your system regularly. Simply:
 ```
-[user@pc ~]$ sudo pacman -Syu ## If running regularly (i.e. daily-every few days)
-[user@pc ~]$ sudo pacman -Syyuu ## If running after a long time, upgrading/downgrading relevant dependencies for further system support
+[user@pc ~]$ sudo pacman -Syu ## If running regularly (i.e. daily-every few days), synchronising all packages, refresh package lists, and perform system upgrade.
+[user@pc ~]$ sudo pacman -Syyu ## If running after a long-time, also forcing refresh of all package lists even if they are up to data
+[user@pc ~]$ sudo pacman -Syyuu ## If running after a long time, upgrading/downgrading relevant dependencies for further system support. Useful when change mirrors in /etc/pacman.d/mirrorlist.
 ```
   2. Arch User Repository (AUR) offers community packages. While it allows more options, care should also be taken in installing them as some of them may be corrupted, not maintained, or have conflicting dependencies. A tool called 'AUR helper' may be useful in installing AUR packages. A popular AUR helper is 'Yay'. This is the installation and usage instructions for 'Yay'
 
