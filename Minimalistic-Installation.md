@@ -117,25 +117,19 @@ After logging into Manjaro, type the following:
 [pc user]# fdisk -l ## Identify device for Arch Linux install.
 [pc user]# mkfs.ext4 /dev/sda4 ## Replace '4' with the number for Arch Linux partition, configuring partition into ext4 type file system.
 [pc user]# mount /dev/sda4 /mnt ## Mount Arch Linux partition onto /mnt
-[pc user]# vim /etc/pacman.d/mirrorlist ## Edit pacman mirror list from https://www.archlinux.org/mirrorlist/ to reflect appropriate mirrorlist for Arch Linux
+[pc user]# vim /etc/pacman.d/mirrorlist ## Edit pacman mirror list from https://www.archlinux.org/mirrorlist/all/https/ to reflect appropriate mirrorlist for Arch Linux
 ## Country : United_Kingdom
-Server = http://archlinux.uk.mirror.allworldit.com/archlinux/$repo/os/$arch
 Server = https://archlinux.uk.mirror.allworldit.com/archlinux/$repo/os/$arch
-Server = http://mirror.bytemark.co.uk/archlinux/$repo/os/$arch
 Server = https://mirror.bytemark.co.uk/archlinux/$repo/os/$arch
-Server = http://mirrors.manchester.m247.com/arch-linux/$repo/os/$arch
-Server = http://www.mirrorservice.org/sites/ftp.archlinux.org/$repo/os/$arch
 Server = https://www.mirrorservice.org/sites/ftp.archlinux.org/$repo/os/$arch
-Server = http://mirror.netweaver.uk/archlinux/$repo/os/$arch
 Server = https://mirror.netweaver.uk/archlinux/$repo/os/$arch
-Server = http://arch.serverspace.co.uk/arch/$repo/os/$arch
-Server = http://archlinux.mirrors.uk2.net/$repo/os/$arch
-Server = http://mirrors.ukfast.co.uk/sites/archlinux.org/$repo/os/$arch
 Server = https://mirrors.ukfast.co.uk/sites/archlinux.org/$repo/os/$arch
 
-[pc user]# pacstrap -i /mnt base base-devel vim pacman-mirrors gnome gnome-extra## Replace gnome/gnome-extra with your desktop environment of choice
+[pc user]# pacstrap -i /mnt base base-devel vim gnome gnome-extra## Replace gnome/gnome-extra with your desktop environment of choice
+### During the installation of gnome-extra packages, I chose only these selections (avoiding all games): 1-4 7-8 10 14 17 21 25-26 29 31-34
 [pc user]# genfstab -U /mnt >> /mnt/etc/fstab ## Generate fstab
-[pc user]# arch-chroot /mnt ## Change root nto the Arch Linux root partition
+[pc user]# arch-chroot /mnt ## Change root into the Arch Linux root partition
+### If your machine has NVIDIA drivers, kindly also check out this page for further information about installing NVIDIA proprietary drivers: https://wiki.archlinux.org/index.php/NVIDIA
 [root@pc /]# ln -sf /usr/share/zoneinfo/Europe/London /etc/localtime ## Change Europe/London to your location, setting location
 [root@pc /]# hwclock --systohc ## Set local timezone
 [root@pc /]# vim /etc/locale.gen ## Uncomment the languages desired
