@@ -27,7 +27,7 @@ https://wiki.archlinux.org/index.php/USB_flash_installation_media
   3. Press cmd + spacebar to open spotlight. Type to open 'Terminal'.
   4. To check the GPG signature of the ISO image, copy and paste:
 
-*Note: Do not copy either the '$' or the '#' that comes in front of the code. $ signifies non-root user, # signifies root user. # at the end of code signifies comment character.*
+*Note: Do not copy either the '$' or the '#' that comes in front of the code, or the user/pc identifier before these. $ signifies non-root user, # signifies root user. # at the end of code signifies comment character.*
 
 ```
 PCs-MacBook-Pro:~ user$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" ## Install Homebrew package manager for OS X
@@ -71,7 +71,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <div>
 <ul>a. Use the arrow keys to navigate to the partition named 'To-delete' and click on [delete] to delete that partition. This creates free space over that partition.</ul>
 <ul>b. Over the free space, perform the following:
-<ul>click on [New] and perform the following for 'Manjaro' partition:
+<ul>Click on [New] and perform the following for 'Manjaro' partition:
 <ul>1. For 'First sector:', simply press enter to choose the default.</ul>
 <ul>2. For 'Size in sectors', enter 5GB (or as much space preferred - minimum is 5GB) and press enter.</ul>
 <ul>3. For 'Hex code', simply press enter to choose the default.</ul>
