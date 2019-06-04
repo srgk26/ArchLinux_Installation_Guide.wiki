@@ -97,7 +97,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <ul>e. Close the Terminal window.</ul></div>
 <div>5. In the welcome window, click 'Launch installer' to launch the installer.</div>
 <div>6. Choose your timezone, keyboard layout and language</div>
-  7. Partition your device performing the following:
+  7. Partition your device by performing the following:
 <div><ul>a. Click on the 'Replace a partition' option.</ul>
 <ul>b. Click on the 'Encrypt system'. Enter your passphrase used to unlock the encryption.</ul>
 <ul>c. Select the 'Manjaro' disk to install Manjaro in.</ul>
