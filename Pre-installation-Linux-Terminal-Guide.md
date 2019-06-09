@@ -9,17 +9,17 @@ Hopefully this very overview would introduce some of the very basic terminal com
 First off, the terminal prompt would look similar to this:
 
 ```
-[user@s-pc ~]$
+[user@pc ~]$
 ```
 
 The '$' dollar sign signifies that the user is on an unprivileged, interactive shell mode. This means that the command line usage is restricted to make any root level changes.
 
 The '~' tilde character denotes the home directory, which is the default working directory. When this working directory changes, the '~' character would be replaced with the new directory name.
 
-Typing `[user@s-pc ~]$ su`, followed by your password when prompted, would change the prompt to look more like this:
+Typing `[user@pc ~]$ su`, followed by your password when prompted, would change the prompt to look more like this:
 
 ```
-[s-pc user]#
+[pc user]#
 ```
 
 The '#' hash sign signifies that the user is on a privileged, interactive shell mode. This means that the command line usage is unrestricted to make any root level changes. Great care should be taken when on this mode, as any mistake may cause system-wide breakages.
@@ -31,24 +31,24 @@ the '#' hash sign in the middle of the code however, even if the prompt starts w
 The following is a very brief list of the basic terminal commands. Familiarising with these would be useful to make the terminal experience more comfortable during the installation process:
 
 ```
-[user@s-pc ~]$ cd /path/to/dir ## changes working directory to desired directory
-[user@s-pc ~]$ cd ~ ## Changes working directory to home directory
-[user@s-pc ~]$ pwd ## Prints current working directory, displaying the absolute path
-[user@s-pc ~]$ ls ## Lists all files and folders in working directory
-[user@s-pc ~]$ ls -a ## Lists all files and folders in working directory, including hidden files/directories
-[user@s-pc ~]$ ls -lh ## Lists all files and folders in working directory with additional useful information
-[user@s-pc ~]$ ls -lah ## Lists all files and folders, including hidden files/directories, in working directory with additional useful information
-[user@s-pc ~]$ cd .. ## Changes working directory one level higher
-[user@s-pc ~]$ mkdir ## Creates new, empty directory within working directory
-[user@s-pc ~]$ rmdir ## Deletes an empty directory within working directory
-[user@s-pc ~]$ rm ## Deletes a file
-[user@s-pc ~]$ rm -r ## Deletes a folder recursively
-[user@s-pc ~]$ rm -rf ## Force delete a folder recursively
-[user@s-pc ~]$ ls | grep [string] ## files/folders listed with the 'ls' command gets 'piped' into the 'grep' command, which essentially matches your [string] with any occurrences of the string in the 'ls' output.
-[user@s-pc ~]$ nano ## Opens the nano text editor
-[user@s-pc ~]$ nano file.txt ## opens the nano text editor with the name 'file.txt'
-[user@s-pc ~]$ vim ## opens the vim text editor
-[user@s-pc ~]$ vim file.txt ## opens the vim text editor with the name 'file.txt'
+[user@pc ~]$ cd /path/to/dir ## changes working directory to desired directory
+[user@pc ~]$ cd ~ ## Changes working directory to home directory
+[user@pc ~]$ pwd ## Prints current working directory, displaying the absolute path
+[user@pc ~]$ ls ## Lists all files and folders in working directory
+[user@pc ~]$ ls -a ## Lists all files and folders in working directory, including hidden files/directories
+[user@pc ~]$ ls -lh ## Lists all files and folders in working directory with additional useful information
+[user@pc ~]$ ls -lah ## Lists all files and folders, including hidden files/directories, in working directory with additional useful information
+[user@pc ~]$ cd .. ## Changes working directory one level higher
+[user@pc ~]$ mkdir ## Creates new, empty directory within working directory
+[user@pc ~]$ rmdir ## Deletes an empty directory within working directory
+[user@pc ~]$ rm ## Deletes a file
+[user@pc ~]$ rm -r ## Deletes a folder recursively
+[user@pc ~]$ rm -rf ## Force delete a folder recursively
+[user@pc ~]$ ls | grep [string] ## files/folders listed with the 'ls' command gets 'piped' into the 'grep' command, which essentially matches your [string] with any occurrences of the string in the 'ls' output.
+[user@pc ~]$ nano ## Opens the nano text editor
+[user@pc ~]$ nano file.txt ## opens the nano text editor with the name 'file.txt'
+[user@pc ~]$ vim ## opens the vim text editor
+[user@pc ~]$ vim file.txt ## opens the vim text editor with the name 'file.txt'
 ```
 
 ## Text editors
@@ -76,8 +76,8 @@ esc --> Press the 'esc' button to exit the 'insert' mode into the 'command' mode
 The terminal commands introduced above are a very small subset of the total commands used for the Linux terminal, and growing. The manual/help pages for commands provides a thorough usage instructions of the commands. These manual/help pages could be accessed with:
 
 ```
-[user@s-pc ~]$ man [command]
-[user@s-pc ~]$ [command] --help
+[user@pc ~]$ man [command]
+[user@pc ~]$ [command] --help
 ```
 
 Try one or the other. The only difference between the `man` and the `--help` commands would be in that the `man` command is normally for commands that have been integrated natively into the Linux kernel, while `--help` is typically for everything else.
