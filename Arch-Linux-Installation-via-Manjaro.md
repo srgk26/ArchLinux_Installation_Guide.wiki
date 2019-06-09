@@ -12,7 +12,7 @@ While procedures 1-3 are rather platform-specific to Mac OS X systems, the objec
   2. Create bootable USB drive containing the Manjaro live media installation ISO image
   3. Reboot computer
 
-### For Linux
+### For current Linux users
 
 For current Linux users, the initial steps are much more straightforward. You could install Arch Linux directly from within your current Linux distribution (feel free to install Manjaro too if you wish). The only requirements are:
 
@@ -22,7 +22,7 @@ For current Linux users, the initial steps are much more straightforward. You co
 
 After which, feel free to proceed directly to procedure 5, tweaking some of the steps as required.
 
-### For Windows
+### For current Windows users
 
 **This is only a rough guide of the procedures as the exact Windows procedures differ between Windows versions and among computer manufacturers. Also follow the guidelines of procedures 1-3 to understand better the requirements.**
 
