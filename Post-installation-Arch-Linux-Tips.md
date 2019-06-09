@@ -1,0 +1,1 @@
+This page serves to provide useful tips when using Arch Linux (some of these would apply to Linux in general).
