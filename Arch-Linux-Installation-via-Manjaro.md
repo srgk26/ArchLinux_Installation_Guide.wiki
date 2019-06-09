@@ -4,8 +4,6 @@ This guide provides instructions for the very basic installation of Arch Linux o
 
 Also, I would argue of the benefits of having Manjaro installed as a backup distribution. For a start, while Arch Linux is still a stable distribution if system maintenance is properly carried out routinely, it is still a rolling release distribution. In the event of any system failure, or any other problem that may arise with Arch Linux use, it will be possible to access data stored in the Arch Linux partition via Manjaro. It will also be easier to rectify any problems via Manjaro as well.
 
-While this tutorial is designed for beginners and more advanced Linux users alike, it would help for beginners to the Linux terminal to also take a look at the 'Pre-installation Linux Terminal Guide' page of this wiki.
-
 # Windows and current Linux users
 
 While procedures 1-3 are rather platform-specific to Mac OS X systems, the objectives remain the same regardless of your current platform. The basic idea for procedures 1-3 is:
