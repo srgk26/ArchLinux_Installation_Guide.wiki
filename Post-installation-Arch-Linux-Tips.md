@@ -1,4 +1,6 @@
-This page serves to provide useful tips when using Arch Linux (some of these would apply to Linux in general).
+This page serves to provide useful tips when using Arch Linux (some of these would apply to Linux in general). It also provides some of my more personalised customisations of the gnome shell, that may also be of interest to you.
+
+## NVIDIA GPU drivers
 
 If your machine has NVIDIA drivers, kindly also check out this page for further information about installing NVIDIA proprietary drivers: https://wiki.archlinux.org/index.php/NVIDIA
 
