@@ -27,7 +27,7 @@ While procedures 1-3 are rather platform-specific to Mac OS X systems, the objec
 
 For current Linux users, the initial step is much more straightforward. You could install Arch Linux directly from within your current Linux distribution (feel free to install Manjaro too if you wish). The only additional requirements are to download 'arch-install-scripts' from your native OS's package manager and to allocate a partition of type 'Linux Filesystem' for Arch Linux. Have a look at procedure 2 for a better idea if you wish.
 
-After which, feel free to proceed directly to procedure 4, tweaking some of the steps as required.
+After which, feel free to proceed directly to procedure 5, tweaking some of the steps as required.
 
 ## Procedure 1: Partition hard drive for Mac OS X to leave as much space as desired for GNU/Linux
 
