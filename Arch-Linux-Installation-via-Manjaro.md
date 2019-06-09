@@ -9,7 +9,7 @@ Also, I would argue of the benefits of having Manjaro installed as a backup dist
 While procedures 1-3 are rather platform-specific to Mac OS X systems, the objectives remain the same regardless of your current platform. The basic idea for procedures 1-3 is:
 
   1. Partition hard drive to leave free space for linux
-  2. Create bootable USB drive containing the Manjaro live media installation iso image
+  2. Create bootable USB drive containing the Manjaro live media installation ISO image
   3. Reboot computer
 
 ### For Linux
