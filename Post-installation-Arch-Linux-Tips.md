@@ -92,7 +92,7 @@ The resulting 'junest-x86_64.tar.gz' file is the junest system image that you bu
 
 ### Installing Junest in your unprivileged Linux system
 
-Firstly, get the previously built junest system image into this new, unprivileged Linux system environment by file transfer or other means,
+Firstly, get the previously built junest system image into this new, unprivileged Linux system environment by file transfer or other means.
 
 Type the following to install junest on the unprivileged Linux system:
 
@@ -113,3 +113,18 @@ All the junest files and the packages installed by junest are saved in ~/.junest
 [guest@pc ~]$ junest ## Basic usage without fake root access
 [guest@pc ~]$ junest -f ## More advanced usage with fake root access, for example when installing/removing packages
 '''
+# Compiling debian packages into Arch Linux
+
+Occasionally, some packages may be available in the Debian package repository and not in Arch Linux. Having the largest share of Linux users, it is very likely that some packages were specifically built for Debian, which have not been made available to Arch Linux either officially, or in the AUR. In this case, the debian package itself may be downloaded and installed into the Arch Linux environment with these instructions:
+
+```
+## Firstly, download the debian package into the Arch Linux home directory
+[user@pc ~]$ yay -S debtap ## Install debtap package from AUR
+[user@pc ~]$ debtap [package.deb] ## Replace package.deb with your debian package
+[user@pc ~]$ sudo pacman -U [package.pkg] ## Replace package.pkg with the newly created package.pkg
+```
+# Linuxbrew
+
+# Compiling from source
+
+Some required packages may not be available in your package manager repositories, in the Debian repositories, or in Linuxbrew formulae. In this case, the only way to install the package would be to compile it from source.
