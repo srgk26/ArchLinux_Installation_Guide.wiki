@@ -14,18 +14,22 @@ While procedures 1-3 are rather platform-specific to Mac OS X systems, the objec
   2. Create bootable USB drive containing the Manjaro live media installation iso image
   3. Reboot computer
 
-## For Windows
+### For Windows
 
-***This is only a rough guide of the procedures as the exact Windows procedures differ between Windows versions and among computer manufacturers. Also follow the guidelines of procedures 1-3 to understand better the requirements.***
+**This is only a rough guide of the procedures as the exact Windows procedures differ between Windows versions and among computer manufacturers. Also follow the guidelines of procedures 1-3 to understand better the requirements.**
 
   1. Use the 'Computer Management Tool' to partition your hard drive, allocating as much free space as possible for Linux installation later.
   2. Download Manjaro ISO image for your desktop environment from https://manjaro.org/download/.
   3. Use 3rd party software applications like 'Rufus' to create a bootable USB image of the Manjaro ISO file.
   4. Restart your computer. Depending on your Windows version, this is either by holding the 'shift' key (Windows 8/10) or the 'F8' key (earlier Windows versions) during computer restart. This should open up the 'Advanced Startup Options' menu (or similar to earlier versions of Windows). Select your USB device to launch.
 
-## For Linux
+### For Linux
 
-For current Linux users, the initial step is much more straightforward. You could install Arch Linux directly from within your current Linux distribution (feel free to install Manjaro too if you wish). The only additional requirements are to download 'arch-install-scripts' from your native OS's package manager and to allocate a partition of type 'Linux Filesystem' for Arch Linux. Have a look at procedure 2 for a better idea if you wish.
+For current Linux users, the initial step is much more straightforward. You could install Arch Linux directly from within your current Linux distribution (feel free to install Manjaro too if you wish). The only additional requirements are:
+
+  1. Download 'arch-install-scripts' from your native OS's package manager
+  2. Allocate a partition of the default type 'Linux Filesystem' for Arch Linux. Using `$ sudo cgdisk /dev/sdx` is recommended. Have a look at procedure 2 for a better idea if you wish.
+  3. Reboot your system with `$ sudo reboot` for the partitioning changes to take effect.
 
 After which, feel free to proceed directly to procedure 5, tweaking some of the steps as required.
 
@@ -108,14 +112,13 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <ul>3. For 'Hex code', type '8200' and press enter.</ul>
 <ul>4. For 'Enter new partition name', type 'Linux swap'.</ul></ul>
 <ul>Click on [Write] to apply changes and type 'yes' to confirm.</ul></div>
-<div><ul>c. To resize partitions instead, type <code>[manjaro-gnome manjaro]# cfdisk</code> and press [Resize] to resize partition. Press [Write] to apply these changes.</ul>
-<ul>d. Type the following to activate the swap partition:
+<div><ul>c. Type the following to activate the swap partition:
 
 ```
 [manjaro-gnome manjaro]# mkswap /dev/sda5 ## Replace '5' with the number for the Linux swap partition
 [manjaro-gnome manjaro]# swapon /dev/sda5 ## Replace '5' with the number for the Linux swap partition
 ```
-<ul>e. Close the Terminal window.</ul></div>
+<ul>d. Close the Terminal window.</ul></div>
 <div>5. In the welcome window, click 'Launch installer' to launch the installer.</div>
 <div>6. Choose your timezone, keyboard layout and language</div>
   7. Partition your device by performing the following:
@@ -130,7 +133,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 
 Similar to booting into the Manjaro installer USB, now boot into the newly created 'EFI' partition containing the Manjaro installation. Before seeing the main main however, there would first be a prompt asking for de-encryption passphrase before continue. Enter passphrase (*tip: reboot computer instead if passphrase is entered once wrongly*) and log into Manjaro.
 
-After logging into Manjaro, type the following:
+After logging into Manjaro, open up terminal (located on the sidebar) type the following:
 
 ```
 [user@pc ~]$ su ## Type root password to perform operations as root user
@@ -172,16 +175,22 @@ ArchLinux
 127.0.1.1       ArchLinux.localdomain   ArchLinux
 
 [root@pc /]# passwd ## Set root password
+[root@pc /]# visudo ## Uncomment this line (line 82); allow users to be added to the group 'wheel', which grants them sudo permissions
+%wheel ALL=(ALL) ALL
+
+[root@pc /]# useradd -m -G wheel -s /bin/bash [user] ## Replace [user] with your username. This commands creates a user account with sudo privileges (since this account is added to the group 'wheel')
+[root@pc /]# passwd [user] ## Replace [user] with your username. This command allows you to set your password for your account.
 [root@pc /]# systemctl enable gdm.service NetworkManager.service ## Activate Gnome desktop environment, where gdm is Gnome's display manager, and the network manager for gnome
 [root@pc /]# exit
 [pc user]# pacman-mirrors --geoip && pacman -Syyu ## Return Manjaro's pacman mirrorlist
-[pc user]# update-grub ## Updates current grub bootloader to look for newly installed Arch Linux OS using os-prober and add it to /boot/grub/grub.cfg
 [pc user]# umount -R /mnt ## unmount Arch Linux partition
+[pc user]# update-grub ## Updates current grub bootloader to look for newly installed Arch Linux OS using os-prober and add it to /boot/grub/grub.cfg
+### If you would like to change the default timeout options, manually change the timeout (say '5' to '10') in /etc/default/grub
 ### If you would like to change the ordering of the entries displayed on the grub main menu upon reboot, manually rearrange 'menuentry ...' in /boot/grub/grub.cfg
 [pc user]# reboot ## system reboot
 ```
 
-Upon reboot, Click on the same EFI partition as for Manjaro, type the password for decryption, and select Arch Linux in the grub menu to boot.
+Upon reboot, click on the same EFI partition as for Manjaro, type the password for decryption, and select Arch Linux in the grub menu to boot. Use your username and password to login, and you are good to go!
 
 The procedure above makes use of the already installed grub bootloader by Manjaro. If you would like to use encrypted systemd-boot EFI boot partition instead, perform these additional steps:
 
@@ -209,18 +218,4 @@ initrd /initramfs-linux.img
 options root=PARTUUID=<insert PARTUUID of sda4 here without quotation marks> rw ## tip: In vim, press esc + `:r! blkid` to get blkid
 
 ### Continue with the remaining procedures from above.
-```
-
-Log into Arch Linux Gnome desktop with:
-<ul>username: root</ul>
-<ul>password: <i>your password</i></ul>
-
-Then perform the following to add users and grant them sudo access:
-  1. Open account settings from the top right corner of the screen. Add users (standard or administrator) and passwords.
-  2. Add users to the sudoers file to give them root permission:
-
-```
-[root@pc /]# vim /etc/sudoers ## Edit sudoers file
-### Add individual users just below `root ALL=(ALL) ALL` by adding the following:
-user ALL=(ALL) ALL ## Replace user with the username
 ```
