@@ -1,6 +1,6 @@
 # Arch Linux Installation Instructions
 
-This guide provides instructions for the very basic installation of Arch Linux on your system. We will be installing Arch Linux on our systems by first installing Manjaro due to the much simpler installation that Manjaro installation provides, yet similar to Arch Linux. This will bypass problems in non-detection of WiFi during direct Arch Linux installation and easier installation of grub bootloader at the end.
+This guide provides instructions for the very basic installation of Arch Linux on your system. We will be installing Arch Linux on our systems by first installing Manjaro due to the much simpler installation that Manjaro installation provides, yet similar to Arch Linux. This will bypass problems in the non-detection of WiFi during direct Arch Linux installation and easier installation of grub bootloader at the end.
 
 Also, I would argue of the benefits of having Manjaro installed as a backup distribution. For a start, while Arch Linux is still a stable distribution if system maintenance is properly carried out routinely, it is still a rolling release distribution. In the event of any system failure, or any other problem that may arise with Arch Linux use, it will be possible to access data stored in the Arch Linux partition via Manjaro. It will also be easier to rectify any problems via Manjaro as well.
 
@@ -16,13 +16,14 @@ While procedures 1-3 are rather platform-specific to Mac OS X systems, the objec
 
 ### For Linux
 
-For current Linux users, the initial step is much more straightforward. You could install Arch Linux directly from within your current Linux distribution (feel free to install Manjaro too if you wish). The only requirements are:
+For current Linux users, the initial steps are much more straightforward. You could install Arch Linux directly from within your current Linux distribution (feel free to install Manjaro too if you wish). The only requirements are:
 
   1. Download 'arch-install-scripts' from your native OS's package manager
   2. Allocate a partition of the default type 'Linux Filesystem' for Arch Linux. Using `$ sudo cgdisk /dev/sdx` is recommended. Have a look at procedure 2 for a better idea if you wish.
   3. Reboot your system with `$ sudo reboot` for the partitioning changes to take effect.
 
 After which, feel free to proceed directly to procedure 5, tweaking some of the steps as required.
+
 ### For Windows
 
 **This is only a rough guide of the procedures as the exact Windows procedures differ between Windows versions and among computer manufacturers. Also follow the guidelines of procedures 1-3 to understand better the requirements.**
@@ -32,19 +33,25 @@ After which, feel free to proceed directly to procedure 5, tweaking some of the 
   3. Use 3rd party software applications like 'Rufus' to create a bootable USB image of the Manjaro ISO file.
   4. Restart your computer. Depending on your Windows version, this is either by holding the 'shift' key (Windows 8/10) or the 'F8' key (earlier Windows versions) during computer restart. This should open up the 'Advanced Startup Options' menu (or similar to earlier versions of Windows). Select your USB device to launch.
 
+# System76 computer users
+
+Users using system76 wishing to install Arch Linux, this article would also be of use to take note during the installation procedure:
+
+https://ebobby.org/2018/07/15/archlinux-on-oryp4/
+
 ## Procedure 1: Partition hard drive for Mac OS X to leave as much space as desired for GNU/Linux
 
 For Mac OS X:
   1. Press cmd + spacebar to open spotlight. Type to open 'Disk Utility'
   2. From the Disk Utility toolbar, click the 'View' button, and then select the 'Show All Devices' item from the dropdown menu.
-  3. Click the main device of the computer to install Linux in. This would usually be disk0. Click on the 'Partition' tab. Click the '+' button and select size (as much as desired). Type 'To-delete' under Name. Select 'APFS' as the Format. Click 'Apply' to partition the disk. This partitioning process could take hours at times and the Mac could be unusable until complete. So please be patient and plan the partitioning beforehand.
+  3. Click the main device of the computer to install Linux in. This would usually be disk0. Click on the 'Partition' tab. Click the '+' button and select size (as much as desired). Type 'To-delete' under Name. Select 'APFS' as the Format. Click 'Apply' to partition the disk. This partitioning process could take hours at times and the Mac could be unusable until complete. So please be patient and plan this partitioning beforehand.
 
 ## Procedure 2: Create ***Manjaro*** Installer USB drive
 
   1. Go to https://manjaro.org/download/ --> choose your desktop environment --> download the ISO image file to your downloads folder.
   2. Now, we need to verify the ISO image with the GPG signature and create the Manjaro installer USB drive. Platform specific instructions are in:
-https://wiki.manjaro.org/index.php?title=Check_a_Downloaded_ISO_Image_For_Errors
-https://wiki.archlinux.org/index.php/USB_flash_installation_media
+<ul>https://wiki.manjaro.org/index.php?title=Check_a_Downloaded_ISO_Image_For_Errors</ul>
+<ul>https://wiki.archlinux.org/index.php/USB_flash_installation_media</ul>
 
 <strong>The following are for Mac OS X systems only. For Windows, kindly look in the links above.</strong>
 
@@ -88,6 +95,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 ```
 [manjaro@manjaro-gnome ~]$ su ## Change to root user
 [manjaro-gnome manjaro]# lsblk ## View all devices. Identify the device where Manjaro will be installed. This is usually 'sda'.
+[manjaro-gnome manjaro]# fdisk -l ## This is another way to view all devices.
 [manjaro-gnome manjaro]# cgdisk /dev/sda ## Shows all partitions for device 'sda', with options to add/delete/change partitions. Follow the instructions provided below.
 ```
 
@@ -132,7 +140,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 
 Similar to booting into the Manjaro installer USB, now boot into the newly created 'EFI' partition containing the Manjaro installation. Before seeing the main main however, there would first be a prompt asking for de-encryption passphrase before continue. Enter passphrase (*tip: reboot computer instead if passphrase is entered once wrongly*) and log into Manjaro.
 
-After logging into Manjaro, open up terminal (located on the sidebar) type the following:
+After logging into Manjaro, open up terminal (located on the sidebar) and type the following:
 
 ```
 [user@pc ~]$ su ## Type root password to perform operations as root user
@@ -152,7 +160,6 @@ Server = https://mirrors.ukfast.co.uk/sites/archlinux.org/$repo/os/$arch
 ### During the installation of gnome-extra packages, I chose only these selections (avoiding all games): 1-4 7-8 10 14 17 21 25-26 29 31-34
 [pc user]# genfstab -U /mnt >> /mnt/etc/fstab ## Generate fstab
 [pc user]# arch-chroot /mnt ## Change root into the Arch Linux root partition
-### If your machine has NVIDIA drivers, kindly also check out this page for further information about installing NVIDIA proprietary drivers: https://wiki.archlinux.org/index.php/NVIDIA
 [root@pc /]# ln -sf /usr/share/zoneinfo/Europe/London /etc/localtime ## Change Europe/London to your location, setting location
 [root@pc /]# hwclock --systohc ## Set local timezone
 [root@pc /]# vim /etc/locale.gen ## Uncomment the languages desired
@@ -190,6 +197,8 @@ ArchLinux
 ```
 
 Upon reboot, click on the same EFI partition as for Manjaro, type the password for decryption, and select Arch Linux in the grub menu to boot. Use your username and password to login, and you are good to go!
+
+### Using systemd-boot instead of grub for installation
 
 The procedure above makes use of the already installed grub bootloader by Manjaro. If you would like to use encrypted systemd-boot EFI boot partition instead, perform these additional steps:
 
