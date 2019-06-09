@@ -14,7 +14,7 @@ First off, the terminal prompt would look similar to this:
 
 The '$' dollar sign signifies that the user is on an unprivileged, interactive shell mode. This means that the command line usage is restricted to make any root level changes.
 
-The '~' tilde character denotes the home directory, which is the default working directory. When this working directory changes, the '~' character would be replaced with the new directory name.
+The ~ tilde character denotes the home directory, which is the default working directory. When this working directory changes, the ~ character would be replaced with the new directory name.
 
 Typing `[user@pc ~]$ su`, followed by your password when prompted, would change the prompt to look more like this:
 
