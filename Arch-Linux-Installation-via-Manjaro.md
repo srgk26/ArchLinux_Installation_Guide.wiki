@@ -1,12 +1,35 @@
-# Minimalistic Installation Instructions
+# Arch Linux Installation Instructions
 
-This guide provides instructions for the very basic installation of Arch Linux on your system. To refer to my more personalised installation set of instructions, please refer to the 'Personalised Installation' wiki page. This could be useful if you would like more clarity and the configuration options available for Arch Linux installations.
+This guide provides instructions for the very basic installation of Arch Linux on your system. We will be installing Arch Linux on our systems by first installing Manjaro due to the much simpler installation that Manjaro installation provides, yet similar to Arch Linux. This will bypass problems in non-detection of WiFi during direct Arch Linux installation and easier installation of grub bootloader at the end.
 
-Also, Windows users kindly note, procedures 1-3 are rather platform-specific to Mac OS X systems. While the desired goal at each procedure remains the same, the method would differ. Please feel free to refer to the links provided below and other alternative instructions for more detail to execute procedures 1-3. Procedures 4 onward would apply for both Mac OS X and Windows systems.
+Also, I would argue of the benefits of having Manjaro installed as a backup distribution. For a start, while Arch Linux is still a stable distribution if system maintenance is properly carried out routinely, it is still a rolling release distribution. In the event of any system failure, or any other problem that may arise with Arch Linux use, it will be possible to access data stored in the Arch Linux partition via Manjaro. It will also be easier to rectify any problems via Manjaro as well.
 
-## Procedure 1: Partition hard-drive for Mac OS X to leave as much space as desired for GNU/Linux
+While this tutorial is designed for beginners and more advanced Linux users alike, it would help for beginners to the Linux terminal to also take a look at the 'Pre-installation Linux terminal guide' page of this wiki.
 
-Unfortunately, this procedure applies only for Mac OS X systems. For Windows OS, please look for alternative instructions to partition your hard drive and proceed to Procedure 2.
+# Windows and Linux users
+
+While procedures 1-3 are rather platform-specific to Mac OS X systems, the objectives remain the same regardless of your current platform. The basic idea for procedures 1-3 is:
+
+  1. Partition hard drive to leave free space for linux
+  2. Create bootable USB drive containing the Manjaro live media installation iso image
+  3. Reboot computer
+
+## For Windows
+
+***This is only a rough guide of the procedures as the exact Windows procedures differ between Windows versions and among computer manufacturers. Also follow the guidelines of procedures 1-3 to understand better the requirements.***
+
+  1. Use the 'Computer Management Tool' to partition your hard drive, allocating as much free space as possible for Linux installation later.
+  2. Download Manjaro ISO image for your desktop environment from https://manjaro.org/download/.
+  3. Use 3rd party software applications like 'Rufus' to create a bootable USB image of the Manjaro ISO file.
+  4. Restart your computer. Depending on your Windows version, this is either by holding the 'shift' key (Windows 8/10) or the 'F8' key (earlier Windows versions) during computer restart. This should open up the 'Advanced Startup Options' menu (or similar to earlier versions of Windows). Select your USB device to launch.
+
+## For Linux
+
+For current Linux users, the initial step is much more straightforward. You could install Arch Linux directly from within your current Linux distribution (feel free to install Manjaro too if you wish). The only additional requirements are to download 'arch-install-scripts' from your native OS's package manager and to allocate a partition of type 'Linux Filesystem' for Arch Linux. Have a look at procedure 2 for a better idea if you wish.
+
+After which, feel free to proceed directly to procedure 4, tweaking some of the steps as required.
+
+## Procedure 1: Partition hard drive for Mac OS X to leave as much space as desired for GNU/Linux
 
 For Mac OS X:
   1. Press cmd + spacebar to open spotlight. Type to open 'Disk Utility'
@@ -14,8 +37,6 @@ For Mac OS X:
   3. Click the main device of the computer to install Linux in. This would usually be disk0. Click on the 'Partition' tab. Click the '+' button and select size (as much as desired). Type 'To-delete' under Name. Select 'APFS' as the Format. Click 'Apply' to partition the disk. This partitioning process could take hours at times and the Mac could be unusable until complete. So please be patient and plan the partitioning beforehand.
 
 ## Procedure 2: Create ***Manjaro*** Installer USB drive
-
-We will be installing Arch Linux on our systems by first installing Manjaro due to the much simpler installation that Manjaro installation provides, yet similar to Arch Linux. This will bypass problems in non-detection of WiFi during direct Arch Linux installation and easier installation of bootloader at the end.
 
   1. Go to https://manjaro.org/download/ --> choose your desktop environment --> download the ISO image file to your downloads folder.
   2. Now, we need to verify the ISO image with the GPG signature and create the Manjaro installer USB drive. Platform specific instructions are in:
