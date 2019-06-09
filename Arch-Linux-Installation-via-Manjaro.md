@@ -155,6 +155,7 @@ Server = https://mirror.netweaver.uk/archlinux/$repo/os/$arch
 Server = https://mirrors.ukfast.co.uk/sites/archlinux.org/$repo/os/$arch
 
 [pc user]# pacstrap -i /mnt base base-devel vim gnome gnome-extra broadcom-wl ## Replace gnome/gnome-extra with your desktop environment of choice
+### For other desktop environments, also install 'sddm' or similar. Kindly refer to https://wiki.archlinux.org/index.php/Display_manager for more information
 ### During the installation of gnome-extra packages, I chose only these selections (avoiding all games): 1-4 7-8 10 14 17 21 25-26 29 31-34
 [pc user]# genfstab -U /mnt >> /mnt/etc/fstab ## Generate fstab
 [pc user]# arch-chroot /mnt ## Change root into the Arch Linux root partition
@@ -184,7 +185,7 @@ ArchLinux
 
 [root@pc /]# useradd -m -G wheel -s /bin/bash [user] ## Replace [user] with your username. This commands creates a user account with sudo privileges (since this account is added to the group 'wheel')
 [root@pc /]# passwd [user] ## Replace [user] with your username. This command allows you to set your password for your account.
-[root@pc /]# systemctl enable gdm.service NetworkManager.service ## Activate Gnome desktop environment, where gdm is Gnome's display manager, and the network manager for gnome
+[root@pc /]# systemctl enable gdm.service NetworkManager.service ## Activate Gnome desktop environment, where gdm is Gnome's display manager, and the network manager for gnome. For other desktop environments, replace 'gdm.service' with 'sddm.service' instead.
 [root@pc /]# exit
 [pc user]# pacman-mirrors --geoip && pacman -Syyu ## Return Manjaro's pacman mirrorlist
 [pc user]# umount -R /mnt ## unmount Arch Linux partition
