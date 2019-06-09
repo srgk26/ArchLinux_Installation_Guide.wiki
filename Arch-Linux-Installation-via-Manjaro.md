@@ -6,7 +6,7 @@ Also, I would argue of the benefits of having Manjaro installed as a backup dist
 
 While this tutorial is designed for beginners and more advanced Linux users alike, it would help for beginners to the Linux terminal to also take a look at the 'Pre-installation Linux terminal guide' page of this wiki.
 
-# Windows and Linux users
+# Windows and current Linux users
 
 While procedures 1-3 are rather platform-specific to Mac OS X systems, the objectives remain the same regardless of your current platform. The basic idea for procedures 1-3 is:
 
@@ -14,6 +14,15 @@ While procedures 1-3 are rather platform-specific to Mac OS X systems, the objec
   2. Create bootable USB drive containing the Manjaro live media installation iso image
   3. Reboot computer
 
+### For Linux
+
+For current Linux users, the initial step is much more straightforward. You could install Arch Linux directly from within your current Linux distribution (feel free to install Manjaro too if you wish). The only requirements are:
+
+  1. Download 'arch-install-scripts' from your native OS's package manager
+  2. Allocate a partition of the default type 'Linux Filesystem' for Arch Linux. Using `$ sudo cgdisk /dev/sdx` is recommended. Have a look at procedure 2 for a better idea if you wish.
+  3. Reboot your system with `$ sudo reboot` for the partitioning changes to take effect.
+
+After which, feel free to proceed directly to procedure 5, tweaking some of the steps as required.
 ### For Windows
 
 **This is only a rough guide of the procedures as the exact Windows procedures differ between Windows versions and among computer manufacturers. Also follow the guidelines of procedures 1-3 to understand better the requirements.**
@@ -22,16 +31,6 @@ While procedures 1-3 are rather platform-specific to Mac OS X systems, the objec
   2. Download Manjaro ISO image for your desktop environment from https://manjaro.org/download/.
   3. Use 3rd party software applications like 'Rufus' to create a bootable USB image of the Manjaro ISO file.
   4. Restart your computer. Depending on your Windows version, this is either by holding the 'shift' key (Windows 8/10) or the 'F8' key (earlier Windows versions) during computer restart. This should open up the 'Advanced Startup Options' menu (or similar to earlier versions of Windows). Select your USB device to launch.
-
-### For Linux
-
-For current Linux users, the initial step is much more straightforward. You could install Arch Linux directly from within your current Linux distribution (feel free to install Manjaro too if you wish). The only additional requirements are:
-
-  1. Download 'arch-install-scripts' from your native OS's package manager
-  2. Allocate a partition of the default type 'Linux Filesystem' for Arch Linux. Using `$ sudo cgdisk /dev/sdx` is recommended. Have a look at procedure 2 for a better idea if you wish.
-  3. Reboot your system with `$ sudo reboot` for the partitioning changes to take effect.
-
-After which, feel free to proceed directly to procedure 5, tweaking some of the steps as required.
 
 ## Procedure 1: Partition hard drive for Mac OS X to leave as much space as desired for GNU/Linux
 
