@@ -1,0 +1,1 @@
+This is a very brief guide to introduce new Linux users to the Linux terminal and the basic terminal commands that would hopefully help during the Arch Linux installation process. 
