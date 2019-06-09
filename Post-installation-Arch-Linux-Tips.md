@@ -6,20 +6,29 @@ This page applies only after logging into Arch Linux with your admin user accoun
 
 If your machine has NVIDIA drivers, kindly also check out this page for further information about installing NVIDIA proprietary drivers: https://wiki.archlinux.org/index.php/NVIDIA
 
-# General usage tips
+# User accounts
 
-User accounts:
-  1. While a user added to the sudoers file will be able to make sudo commands using the user's password, root password is required to access the root account or when typing `su`.
-  2. Unless root, a sudoer making system wide changes (e.g. `systemctl enable x.service`) will require all other admin users' passwords too.
+General user account tips:
+  1. While a user added to the sudoers file will be able to make sudo commands using the user's password, root password is required to access the root account or when typing `[user@pc ~]$ su`.
+  2. Unless root, a sudoer making system wide changes (e.g. `[user@pc ~]$ sudo systemctl enable x.service`) will require all other admin users' passwords too.
   3. It is best advised to keep actions as a root user to a minimum and switch over to your user account instead. Using Linux as a root user is dangerous. Any accidental error could be catastrophic. Furthermore, any security breaches or computer hacks while using Linux as root could make system-wide damage to your computer.
 
+User account managements from terminal:
+
+```
+[user@pc ~]$ sudo useradd -m -G wheel -s /bin/bash [user] ## Add a new user with root privileges
+[user@pc ~]$ sudo useradd -m -s /bin/bash [user] ## Add a new user without root privileges
+[user@pc ~]$ sudo usermod -aG wheel [existing_non-wheel user] ## Give root privileges to an existing user without root privileges
+[user@pc ~]$ sudo passwd ## Add/change password for root
+[user@pc ~]$ sudo passwd [user] ## Add/change password for user
+```
 # Additional software package installations
 
 I will be installing some additional software packages that would be needed for my more personalised daily use:
 
 ```
 ## instaling additional packages from the pacman package manager
-[user@s-pc ~]$ sudo pacman -S wget cmake tmux chromium atom julia r
+[user@pc ~]$ sudo pacman -S wget cmake tmux chromium atom julia r
 ```
 The packages I downloaded:
 * The 'wget' package allows user to download directly with a url link.
@@ -40,10 +49,10 @@ Arch Linux being a rolling release distribution, it is important to update your 
 In addition to the Arch Linux official package repository, Arch User Repository (AUR) offers community packages. While it allows more options, care should also be taken in installing them as some of them may be corrupted, not maintained, or have conflicting dependencies. A tool called 'AUR helper' may be useful in installing AUR packages and all its dependencies, while also managing those dependencies for you. A popular AUR helper is 'Yay'. This is the installation and usage instructions for 'Yay':
 ```
 ## Installation instructions for yay
-[user@s-pc ~]$ git clone https://aur.archlinux.org/yay.git ## Cloning the 'yay' AUR git into home directory
-[user@s-pc ~]$ cd yay ## Change working directory into the 'yay' directory
-[user@s-pc yay]$ makepkg -si ## Building the 'yay' AUR package into the system
-[user@s-pc yay]$ cd ~ && rm -rf yay ## Changing back to home directory and deleting 'yay' directory
+[user@pc ~]$ git clone https://aur.archlinux.org/yay.git ## Cloning the 'yay' AUR git into home directory
+[user@pc ~]$ cd yay ## Change working directory into the 'yay' directory
+[user@pc yay]$ makepkg -si ## Building the 'yay' AUR package into the system
+[user@pc yay]$ cd ~ && rm -rf yay ## Changing back to home directory and deleting 'yay' directory
 
 ## Basic usage of Yay
 [user@pc ~]$ yay -Ss <package-name> ## Search an application through Yay in AUR
@@ -51,3 +60,56 @@ In addition to the Arch Linux official package repository, Arch User Repository 
 [user@pc ~]$ yay -Yc ## Clean unneeded dependencies
 [user@pc ~]$ yay -Syu --devel --timeupdate ## Perform system upgrade, but also check for development package updates and use PKGBUILD modification time (not version number) to determine update.
 ```
+
+# Introducing Junest - lightweight, portable Arch Linux distribution that runs WITHOUT root access
+
+Junest is an Arch Linux distribution that can be used in another Linux environment where you don't have root privileges, to install/remove packages and perform other functions as a fake root user. This essentially bypasses the need to reply on the system administrator for certain extra features, or to compile sources when necessary.
+
+This is the link to the Junest page: https://github.com/fsquillace/junest
+
+There are 3 parts to using Junest:
+  1. Downloading Junest and building system image from current Arch Linux system
+  2. Downloading Junest on the unprivileged Linux system
+  3. Installing Junest on the unprivileged Linux system using the system image previously built
+
+### Installing Junest and building system image from current Arch Linux system
+
+In your current Arch Linux setup:
+
+```
+## Downloading Junest
+[user@pc ~]$ sudo pacman -Syu ## Perform system update first to build the latest system image
+[user@pc ~]$ sudo pacman -S arch-install-scripts
+[user@pc ~]$ git clone git://github.com/fsquillace/junest ~/.local/share/junest
+
+## Add this line to ~/.bashrc
+export PATH=~/.local/share/junest/bin:$PATH
+
+## Build system image
+[user@pc ~]$ junest -b -n
+```
+The resulting 'junest-x86_64.tar.gz' file is the junest system image that you built from your current system. This system image can be used in your other Linux systems to install junest.
+
+### Installing Junest in your unprivileged Linux system
+
+Firstly, get the previously built junest system image into this new, unprivileged Linux system environment by file transfer or other means,
+
+Type the following to install junest on the unprivileged Linux system:
+
+```
+## Downloading Junest
+[guest@pc ~]$ git clone git://github.com/fsquillace/junest ~/.local/share/junest
+
+## Add this line to ~/.bashrc
+export PATH=~/.local/share/junest/bin:$PATH
+
+## Installing Junest
+[guest@pc ~]$ junest -i junest-x86_64.tar.gz ## This junest-x86_64.tar.gz is the system image you built
+```
+
+All the junest files and the packages installed by junest are saved in ~/.junest directory. This is the basic usage of junest:
+
+'''
+[guest@pc ~]$ junest ## Basic usage without fake root access
+[guest@pc ~]$ junest -f ## More advanced usage with fake root access, for example when installing/removing packages
+'''
