@@ -22,6 +22,21 @@ User account managements from terminal:
 [user@pc ~]$ sudo passwd ## Add/change password for root
 [user@pc ~]$ sudo passwd [user] ## Add/change password for user
 ```
+# Chromium browser
+
+If you are using the Chromium browser, it would also be helpful to have a quick read at: https://wiki.archlinux.org/index.php/Chromium
+
+The main 2 points you would need to take note would be:
+* Flash player installation
+* Widevine EME installation to play copyright protected material (under DRM) like Netflix
+
+If you would need either of these, you would need to install them in the terminal and restart chromium for changes to take effect:
+
+```
+[user@pc ~]$ sudo pacman -S pepper-flash ## To install flash player on chromium
+[user@pc ~]$ yay -S chromium-widevine ## To install Widevine EME on chromium for Netflix
+```
+
 # Desktop environment tips
 
 The super key (i.e. The 'command' key in Macs or the 'Windows' key in Windows computers) performs operations specific to the desktop environment. For Gnome, pressing the super key shows the applications menu, displaying all the opened applications and all the available applications installed. Applications could also be searched in this menu.
@@ -33,6 +48,18 @@ It may also be useful to know that double-tapping on the titlebar maximises/rest
 For Gnome, this is a good source to learn more about interacting with the Gnome shell:
 
 https://youtu.be/KSQxPnKwNc8
+
+# Desktop tweak tool
+
+Every major desktop environment has a tweak tool to help 'tweak' the desktop according to your liking. In Gnome, this tweak tool is named 'Tweaks'.
+
+One useful edit to this tweak tool would be to activate the 'User themes' extension to allow you to change the default Gnome shell appearance: 'Tweaks' --> 'Extensions' tab --> Press 'User themes' button --> restart 'Tweaks' for changes to take effect. Themes and background could be changed in the 'Tweaks' --> 'Appearance' tab.
+
+You could use your own custom themes and wallpapers, or you could also download some from the official pacman repository/AUR. For example:
+
+```
+[user@pc ~]$ sudo pacman -S arc-gtk-theme archlinux-wallpaper ## Downloads some of the popular themes and wallpapers made for Arch Linux
+```
 
 # Disk management
 
