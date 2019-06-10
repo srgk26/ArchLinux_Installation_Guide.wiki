@@ -20,6 +20,8 @@ For current Linux users, the initial steps are much more straightforward. You co
   2. Allocate a partition of the default type 'Linux Filesystem' for Arch Linux. Using `$ sudo cgdisk /dev/sdx` is recommended. Have a look at procedure 2 for a better idea if you wish.
   3. Reboot your system with `$ sudo reboot` for the partitioning changes to take effect.
 
+Also, kindly have a look at: https://wiki.archlinux.org/index.php/Install_from_existing_Linux for your OS-specific tweaks to aid in the installation process.
+
 After which, feel free to proceed directly to procedure 5, tweaking some of the steps as required.
 
 ### For current Windows users
