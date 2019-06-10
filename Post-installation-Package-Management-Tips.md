@@ -46,7 +46,7 @@ In addition to the Arch Linux official package repository, Arch User Repository 
 [user@pc ~]$ yay -Syu --devel --timeupdate ## Perform system upgrade, but also check for development package updates and use PKGBUILD modification time (not version number) to determine update.
 ```
 
-DUring any AUR package installations with Yay, it would typically ask:
+During any AUR package installations with Yay, it would typically ask:
 * Diffs to show? --> Typical response would be 'N'
 * Packages to cleanBuild --> Typical response would be 'A'
 
