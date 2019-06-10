@@ -5,6 +5,7 @@ https://docs.brew.sh/Homebrew-on-Linux
 <br>https://github.com/fsquillace/junest
 <br>https://github.com/Jguer/yay
 <br>https://mchladek.me/post/arch-mbp/
+<br>https://wiki.archlinux.org/index.php/Chromium
 <br>https://wiki.archlinux.org/index.php/Display_manager
 <br>https://wiki.archlinux.org/index.php/Install_from_existing_Linux
 <br>https://wiki.archlinux.org/index.php/Installation_guide
