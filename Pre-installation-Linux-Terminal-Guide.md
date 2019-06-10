@@ -45,6 +45,12 @@ The following is a very brief list of the basic terminal commands. Familiarising
 [user@pc ~]$ rm -r ## Deletes a folder recursively
 [user@pc ~]$ rm -rf ## Force delete a folder recursively
 [user@pc ~]$ ls | grep [string] ## files/folders listed with the 'ls' command gets 'piped' into the 'grep' command, which essentially matches your [string] with any occurrences of the string in the 'ls' output.
+[user@pc ~]$ echo Hello, world! ## Prints "Hello, world!" onto the terminal
+Hello, world!
+
+[user@pc ~]$ greeting="Hello, World!" | echo $greeting ## Prints "Hello, world!" on the screen. The '$' signifies substitution, in this case substituting the variable "greeting" into the command 'echo $greeting"
+Hello, world!
+
 [user@pc ~]$ nano ## Opens the nano text editor
 [user@pc ~]$ nano file.txt ## opens the nano text editor with the name 'file.txt'
 [user@pc ~]$ vim ## opens the vim text editor
