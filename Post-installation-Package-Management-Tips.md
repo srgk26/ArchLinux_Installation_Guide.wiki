@@ -1,3 +1,5 @@
+This section provides tips on handling packages and system maintenance in general. Package managers are the core of every Linux distribution, and learning to use the package manager from the command line offers the best perspective into understanding Arch Linux, as well as exploiting Arch Linux's capabilities to its fullest.
+
 # Additional software package installations
 
 I will be installing some additional software packages that would be needed for my more personalised daily use:
@@ -43,6 +45,10 @@ In addition to the Arch Linux official package repository, Arch User Repository 
 [user@pc ~]$ yay -Yc ## Clean unneeded dependencies
 [user@pc ~]$ yay -Syu --devel --timeupdate ## Perform system upgrade, but also check for development package updates and use PKGBUILD modification time (not version number) to determine update.
 ```
+
+DUring any AUR package installations with Yay, it would typically ask:
+* Diffs to show? --> Typical response would be 'N'
+* Packages to cleanBuild --> Typical response would be 'A'
 
 # Introducing Junest - lightweight, portable Arch Linux distribution that runs WITHOUT root access
 
