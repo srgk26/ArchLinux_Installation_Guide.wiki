@@ -22,11 +22,13 @@ User account managements from terminal:
 [user@pc ~]$ sudo passwd ## Add/change password for root
 [user@pc ~]$ sudo passwd [user] ## Add/change password for user
 ```
-# Super key
+# Desktop environment tips
 
 The super key (i.e. The 'command' key in Macs or the 'Windows' key in Windows computers) performs operations specific to the desktop environment. For Gnome, pressing the super key shows the applications menu, displaying all the opened applications and all the available applications installed. Applications could also be searched in this menu.
 
 Super key + tab --> useful shortcut to shift between opened applications
+
+It may also be useful to know that double-tapping on the titlebar maximises/restores the application window.
 
 For Gnome, this is a good source to learn more about interacting with the Gnome shell:
 
