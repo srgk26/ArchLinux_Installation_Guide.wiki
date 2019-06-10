@@ -22,3 +22,22 @@ User account managements from terminal:
 [user@pc ~]$ sudo passwd ## Add/change password for root
 [user@pc ~]$ sudo passwd [user] ## Add/change password for user
 ```
+# Super key
+
+The super key (i.e. The 'command' key in Macs or the 'Windows' key in Windows computers) performs operations specific to the desktop environment. For Gnome, pressing the super key shows the applications menu, displaying all the opened applications and all the available applications installed. Applications could also be searched in this menu.
+
+Super key + tab --> useful shortcut to shift between opened applications
+
+For Gnome, this is a good source to learn more about interacting with the Gnome shell:
+
+https://youtu.be/KSQxPnKwNc8
+
+# Disk management
+
+Disk management for Linux partitions after Arch Linux installation can be done using the 'Disks' application, instead of the command line. I would also recommend using this GUI to resize Linux partitions as it is safer and corrupt-free as compared to resizing Linux partitions from the command line.
+
+# Other useful references
+
+This Arch wiki link is useful if you are interested in certain set of software applications widely used in Linux, such as photo and video editing tools: https://wiki.archlinux.org/index.php/List_of_applications
+
+This Arch wiki link is useful if you are interested in other desktop environments apart from Gnome: https://wiki.archlinux.org/index.php/Display_manager. If you are interested in other desktop environments, you may also want to disable the 'gdm' display manager and activate 'sddm' or other display managers.
