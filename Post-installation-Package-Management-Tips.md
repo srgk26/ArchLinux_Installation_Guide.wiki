@@ -121,7 +121,7 @@ Occasionally, some packages may be available in the Debian package repository an
 ```
 # Linuxbrew
 
-In the event a package is not available in any of the debian/pacman repositories, it is possible it might be available in the linuxbrew formulas. Linuxbrew is the Linux version of the Homebrew package manager for Mac OS X. As Linuxbrew does not require root privileges either, this could also be used alongside Junest in unprivileged Linux systems.
+In the event a package is not available in any of the debian/pacman repositories, it is possible it might be available in the linuxbrew formulae. Linuxbrew is the Linux version of the Homebrew package manager for Mac OS X. As Linuxbrew does not require root privileges either, this could also be used alongside Junest in unprivileged Linux systems.
 
 This is the URL link for Linuxbrew: https://docs.brew.sh/Homebrew-on-Linux
 To install and use Linuxbrew, type:
@@ -138,7 +138,7 @@ To install and use Linuxbrew, type:
 
 # Compiling from source
 
-Some required packages may not be available in either of the Pacman/Debian repositories, or in the Linuxbrew formulas. In this case, the only way to install the package would be to compile it from source. While the exact instructions to compile from source vary among sources, these are the typical steps to compile from source:
+Some required packages may not be available in either of the Pacman/Debian repositories, or in the Linuxbrew formulae. In this case, the only way to install the package would be to compile it from source. While the exact instructions to compile from source vary among sources, these are the typical steps to compile from source:
 
 ```
 [user@pc ~]$ git clone [github-url.git] ## Clone git repository or download source code by other means
