@@ -20,6 +20,12 @@ If you would like to install all packages listed in a file, type:
 ```
 [user@pc ~]$ sudo pacman -S $(cat install.txt) ## packages to install are listed in install.txt
 ```
+This command would be useful to search for a package in the pacman official repository:
+
+```
+[user@pc ~]$ pacman -Ss [package] ## Replace 'package' with your package
+```
+
 # Pacman system maintenance
 
 Arch Linux being a rolling release distribution, it is important to update your system regularly. Simply:
