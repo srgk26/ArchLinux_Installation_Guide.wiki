@@ -58,7 +58,7 @@ One useful edit to this tweak tool would be to activate the 'User themes' extens
 You could use your own custom themes and wallpapers, or you could also download some from the official pacman repository/AUR. For example:
 
 ```
-[user@pc ~]$ sudo pacman -S arc-gtk-theme archlinux-wallpaper ## Downloads some of the popular themes and wallpapers made for Arch Linux
+[user@pc ~]$ sudo pacman -S arc-gtk-theme arc-icon-theme archlinux-wallpaper ## Downloads some of the popular themes and wallpapers made for Arch Linux
 ```
 
 # Disk management
