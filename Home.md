@@ -4,7 +4,7 @@
 * [Linux terminal guide](https://github.com/srgk26/ArchLinux_Installation_Guide/wiki/Pre-installation-Linux-Terminal-Guide) --> Short guide to the Linux terminal
 * [Arch Linux Installation](https://github.com/srgk26/ArchLinux_Installation_Guide/wiki/Arch-Linux-Installation-via-Manjaro) --> Complete Arch Linux installation instructions
 * [Package & System Management](https://github.com/srgk26/ArchLinux_Installation_Guide/wiki/Post-installation-Package-Management-Tips) --> Tips of system and package management, using Arch Linux in unprileged systems, compiling packages from source, and more
-* [General usage & Customisation](https://github.com/srgk26/ArchLinux_Installation_Guide/wiki/Post-installation-General-Arch-Linux-Tips) --> General tips on using Arch Linux and the various customisations of the desktop that you may find useful.
+* [General usage & Customisations](https://github.com/srgk26/ArchLinux_Installation_Guide/wiki/Post-installation-General-Arch-Linux-Tips) --> General tips on using Arch Linux and the various customisations of the desktop that you may find useful.
 
 # Introduction
 
