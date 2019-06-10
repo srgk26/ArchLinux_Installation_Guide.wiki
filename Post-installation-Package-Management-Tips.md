@@ -1,27 +1,3 @@
-This page serves to provide useful tips when using Arch Linux (some of these would apply to Linux in general) post installation. It also provides some of my more personalised customisations of the gnome shell, that may also be of interest to you.
-
-This page applies only after logging into Arch Linux with your admin user account with root privileges (though some also applies for user accounts without root privileges).
-
-# NVIDIA GPU drivers
-
-If your machine has NVIDIA drivers, kindly also check out this page for further information about installing NVIDIA proprietary drivers: https://wiki.archlinux.org/index.php/NVIDIA
-
-# User accounts
-
-General user account tips:
-  1. While a user added to the sudoers file will be able to make sudo commands using the user's password, root password is required to access the root account or when typing `[user@pc ~]$ su`.
-  2. Unless root, a sudoer making system wide changes (e.g. `[user@pc ~]$ sudo systemctl enable x.service`) will require all other admin users' passwords too.
-  3. It is best advised to keep actions as a root user to a minimum and switch over to your user account instead. Using Linux as a root user is dangerous. Any accidental error could be catastrophic. Furthermore, any security breaches or computer hacks while using Linux as root could make system-wide damage to your computer.
-
-User account managements from terminal:
-
-```
-[user@pc ~]$ sudo useradd -m -G wheel -s /bin/bash [user] ## Add a new user with root privileges
-[user@pc ~]$ sudo useradd -m -s /bin/bash [user] ## Add a new user without root privileges
-[user@pc ~]$ sudo usermod -aG wheel [existing_non-wheel user] ## Give root privileges to an existing user without root privileges
-[user@pc ~]$ sudo passwd ## Add/change password for root
-[user@pc ~]$ sudo passwd [user] ## Add/change password for user
-```
 # Additional software package installations
 
 I will be installing some additional software packages that would be needed for my more personalised daily use:
@@ -38,6 +14,8 @@ The packages I downloaded:
 * The 'atom' package is a text editor/IDE that I use for coding
 * The 'julia' and 'r' packages are additional languages that I regularly employ
 
+# Pacman system maintenance
+
 Arch Linux being a rolling release distribution, it is important to update your system regularly. Simply:
 ```
 ## System maintenance using the pacman package manager (only one of these 3 commands)
@@ -45,6 +23,7 @@ Arch Linux being a rolling release distribution, it is important to update your 
 [user@pc ~]$ sudo pacman -Syyu ## If running after a long-time--> also forcing refresh of all package lists even if they are up to data
 [user@pc ~]$ sudo pacman -Syyuu ## If running after a long time--> upgrading/downgrading relevant dependencies for further system support. Useful when change mirrors in /etc/pacman.d/mirrorlist.
 ```
+# Arch User Repository(AUR) helper
 
 In addition to the Arch Linux official package repository, Arch User Repository (AUR) offers community packages. While it allows more options, care should also be taken in installing them as some of them may be corrupted, not maintained, or have conflicting dependencies. A tool called 'AUR helper' may be useful in installing AUR packages and all its dependencies, while also managing those dependencies for you. A popular AUR helper is 'Yay'. This is the installation and usage instructions for 'Yay':
 ```
