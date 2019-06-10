@@ -48,7 +48,7 @@ The following is a very brief list of the basic terminal commands. Familiarising
 [user@pc ~]$ echo Hello, world! ## Prints "Hello, world!" onto the terminal
 Hello, world!
 
-[user@pc ~]$ greeting="Hello, World!" | echo $greeting ## Prints "Hello, world!" on the screen. The '$' signifies substitution, in this case substituting the variable "greeting" into the command 'echo $greeting"
+[user@pc ~]$ greeting="Hello, World!" | echo $greeting ## Prints "Hello, world!" on the screen. The '$' signifies substitution, in this case substituting the variable "greeting" into the command 'echo $greeting"'
 Hello, world!
 
 [user@pc ~]$ nano ## Opens the nano text editor
