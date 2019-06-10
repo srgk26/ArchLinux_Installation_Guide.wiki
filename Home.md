@@ -1,6 +1,6 @@
 # Table of Contents
-***Introduction***
-<br>***Main content:***
+**Introduction**
+<br>**Main content:**
 * [Linux terminal guide](https://github.com/srgk26/ArchLinux_Installation_Guide/wiki/Pre-installation-Linux-Terminal-Guide) --> Short guide to the Linux terminal
 * [Arch Linux Installation](https://github.com/srgk26/ArchLinux_Installation_Guide/wiki/Arch-Linux-Installation-via-Manjaro) --> Complete Arch Linux installation instructions
 * [Package & System Management](https://github.com/srgk26/ArchLinux_Installation_Guide/wiki/Post-installation-Package-Management-Tips) --> Tips of system and package management, using Arch Linux in unprileged systems, compiling packages from source, and more
