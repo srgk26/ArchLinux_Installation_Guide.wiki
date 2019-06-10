@@ -144,7 +144,19 @@ Some required packages may not be available in either of the Pacman/Debian repos
 [user@pc ~]$ cd [source dir] ## Change working directory to where the source code is
 [user@pc ~]$ ./configure ## Typically, there would be a 'configure' file in the source directory. This 'configure' file should be executed at this step.
 [user@pc ~]$ make
-[user@pc ~]$ sudo make install ## In unprivileged systems, simply 'make install' could also work. Otherwise, use Junest.
+[user@pc ~]$ make check ## Checks for errors
+[user@pc ~]$ sudo make install
+```
+
+For unprivileged Linux users:
+
+```
+[user@pc ~]$ git clone [github-url.git] ## Clone git repository or download source code by other means
+[user@pc ~]$ cd [source dir] ## Change working directory to where the source code is
+[user@pc ~]$ ./configure --prefix=$HOME/.local ## Change prefix to a local directory for the file to be installed there instead.
+[user@pc ~]$ make
+[user@pc ~]$ make check ## Checks for errors
+[user@pc ~]$ make install
 ```
 
 In some instances, 'cmake' files instead of 'configure' file would be present. In this case, these are the typical steps to compile from source:
@@ -156,5 +168,6 @@ In some instances, 'cmake' files instead of 'configure' file would be present. I
 [user@pc ~]$ cd build ## Change working directory to the new 'build' directory
 [user@pc ~]$ cmake .. ## Execute `cmake` for all the files in the higher directory
 [user@pc ~]$ make
+[user@pc ~]$ make check ## Checks for errors
 [user@pc ~]$ sudo make install ## In unprivileged systems, simply 'make install' could also work. Otherwise, use Junest.
 ```
