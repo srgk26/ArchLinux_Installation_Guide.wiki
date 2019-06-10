@@ -14,6 +14,11 @@ The packages I downloaded:
 * The 'atom' package is a text editor/IDE that I use for coding
 * The 'julia' and 'r' packages are additional languages that I regularly employ
 
+If you would like to install all packages listed in a file, type:
+
+```
+[user@pc ~]$ sudo pacman -S $(cat install.txt) ## packages to install are listed in install.txt
+```
 # Pacman system maintenance
 
 Arch Linux being a rolling release distribution, it is important to update your system regularly. Simply:
