@@ -125,6 +125,41 @@ Occasionally, some packages may be available in the Debian package repository an
 ```
 # Linuxbrew
 
+In the event a package is not available in any of the debian/pacman repositories, it is possible it might be available in the linuxbrew formulas. Linuxbrew is the Linux version of the Homebrew package manager for Mac OS X. As Linuxbrew does not require root privileges either, this could also be used alongside Junest in unprivileged Linux systems.
+
+This is the URL link for Linuxbrew: https://docs.brew.sh/Homebrew-on-Linux
+To install and use Linuxbrew, type:
+
+```
+## Instal linuxbrew
+[user@pc ~]$ sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"
+
+## Basic linuxbrew usage
+[user@pc ~]$ brew install [package] ## Install package
+[user@pc ~]$ brew reinstall [package] ## Reinstall package
+[user@pc ~]$ brew update [package] ## Update package
+```
+
 # Compiling from source
 
-Some required packages may not be available in your package manager repositories, in the Debian repositories, or in Linuxbrew formulae. In this case, the only way to install the package would be to compile it from source.
+Some required packages may not be available in either of the Pacman/Debian repositories, or in the Linuxbrew formulas. In this case, the only way to install the package would be to compile it from source. While the exact instructions to compile from source vary among sources, these are the typical steps to compile from source:
+
+```
+[user@pc ~]$ git clone [github-url.git] ## Clone git repository or download source code by other means
+[user@pc ~]$ cd [source dir] ## Change working directory to where the source code is
+[user@pc ~]$ ./configure ## Typically, there would be a 'configure' file in the source directory. This 'configure' file should be executed at this step.
+[user@pc ~]$ make
+[user@pc ~]$ sudo make install ## In unprivileged systems, simply 'make install' could also work. Otherwise, use Junest.
+```
+
+In some instances, 'cmake' files instead of 'configure' file would be present. In this case, these are the typical steps to compile from source:
+
+```
+[user@pc ~]$ git clone [github-url.git] ## Clone git repository or download source code by other means
+[user@pc ~]$ cd [source dir] ## Change working directory to where the source code is
+[user@pc ~]$ mkdir build ## Make a new 'build' directory to store all the make files in
+[user@pc ~]$ cd build ## Change working directory to the new 'build' directory
+[user@pc ~]$ cmake .. ## Execute `cmake` for all the files in the higher directory
+[user@pc ~]$ make
+[user@pc ~]$ sudo make install ## In unprivileged systems, simply 'make install' could also work. Otherwise, use Junest.
+```
