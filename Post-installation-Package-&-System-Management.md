@@ -11,7 +11,7 @@ I will be installing some additional software packages that would be needed for 
 The packages I downloaded:
 * The 'wget' package allows user to download directly with a url link.
 * The 'cmake' package allows user to compile sources that requires 'cmake'
-* The 'npm' package is the default package manager for the Javascript runtime environment Node.js
+* The 'npm' package facilitates installations of Node.js packages
 * The 'tmux' package is a terminal multiplexer package that allows user to split terminal screens and sessions
 * The 'chromium' package allows user to use the chromium browser for web surfing
 * The 'atom' package is a text editor/IDE that I use for coding
