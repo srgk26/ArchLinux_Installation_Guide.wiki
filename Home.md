@@ -10,7 +10,7 @@
 
 Welcome to the ArchLinux Installation Guide wiki!
 
-Thank you for taking your time to read this. While this tutorial serves to be as comprehensive as possible, it also serves to be a more compact version of the [ArchWiki](wiki.archlinux.org) page. While I would definitely encourage you to read the ArchWiki, it may be daunting for new users, especially the page for installation instruction.
+Thank you for taking your time to read this. While this tutorial serves to be as comprehensive as possible, it also serves to be a more compact version of the [ArchWiki](https://wiki.archlinux.org) page. While I would definitely encourage you to read the ArchWiki, it may be daunting for new users, especially the page for installation instruction.
 
 While much of the content of this installation instructions make use of the the ArchWiki and various other sources cited in the footnote of this wiki, it also takes a unique approach of installing Arch Linux by first installing Manjaro instead. The main advantage is installing Arch Linux directly would require ethernet cable for the internet access needed to install Arch Linux on to the system. Users without ethernet access would find it much more difficult getting WiFi drivers working in the initial steps of the installation process. Installing Manjaro gets around this problem by installing all the necessary drivers when installing Manjaro.
 
