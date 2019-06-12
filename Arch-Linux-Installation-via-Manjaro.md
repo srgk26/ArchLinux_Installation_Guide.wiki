@@ -105,7 +105,7 @@ From this point onwards, all procedures remain exactly the same for Windows and 
 <ul>b. Over the free space, perform the following:
 <ul>Click on [New] and perform the following for 'Manjaro' partition:
 <ul>1. For 'First sector:', simply press enter to choose the default.</ul>
-<ul>2. For 'Size in sectors', enter 5GB (or as much space preferred - minimum is 5GB) and press enter.</ul>
+<ul>2. For 'Size in sectors', enter 10GB (or as much space preferred - minimum is 10GB) and press enter.</ul>
 <ul>3. For 'Hex code', simply press enter to choose the default.</ul>
 <ul>4. For 'Enter new partition name', type 'Manjaro'.</ul></ul>
 <ul>Click on [New] on the remaining free space to repeat for 'Arch Linux' partition:
