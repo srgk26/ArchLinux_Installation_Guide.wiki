@@ -193,7 +193,7 @@ ArchLinux
 [pc user]# umount -R /mnt ## unmount Arch Linux partition
 [pc user]# update-grub ## Updates current grub bootloader to look for newly installed Arch Linux OS using os-prober and add it to /boot/grub/grub.cfg
 ### If you would like to change the default timeout options, manually change the timeout (say '5' to '10') in /etc/default/grub
-### BE VARY CAREFULL WITH THIS STEP - ERRORS WOULD MESS UP BOOTUP. If you would like to change the ordering of the entries displayed on the grub main menu upon reboot, manually rearrange 'menuentry ...' in /boot/grub/grub.cfg (lines 173-244 & 249-287)
+### BE VERY CAREFULL WITH THIS STEP - ERRORS WOULD MESS UP BOOTUP. If you would like to change the ordering of the entries displayed on the grub main menu upon reboot, manually rearrange 'menuentry ...' in /boot/grub/grub.cfg (lines 174-243 & 248-283)
 [pc user]# reboot ## system reboot
 ```
 
