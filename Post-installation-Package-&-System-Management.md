@@ -6,7 +6,7 @@ I will be installing some additional software packages that would be needed for 
 
 ```
 ## instaling additional packages from the pacman package manager
-[user@pc ~]$ sudo pacman -S wget cmake npm tmux chromium atom julia r libreoffice-fresh-en-gb
+[user@pc ~]$ sudo pacman -S wget cmake npm tmux chromium atom r libreoffice-fresh-en-gb
 ```
 The packages I downloaded:
 * The 'wget' package allows user to download directly with a url link.
@@ -15,7 +15,7 @@ The packages I downloaded:
 * The 'tmux' package is a terminal multiplexer package that allows user to split terminal screens and sessions
 * The 'chromium' package allows user to use the chromium browser for web surfing
 * The 'atom' package is a text editor/IDE that I use for coding
-* The 'julia' and 'r' packages are additional languages that I regularly employ
+* The 'r' package for R programming
 * The 'libreoffice-fresh-en-gb' package provides the libreoffice alternative to the proprietary MS office suite, the the 'fresh' version being the beta development version of the 'still' libreoffice version. 'en-gb' stands for the default language being British English.
 
 If you would like to install all packages listed in a file, type:
