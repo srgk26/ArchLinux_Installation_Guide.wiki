@@ -79,7 +79,7 @@ In your current Arch Linux setup:
 [user@pc ~]$ sudo pacman -S arch-install-scripts
 [user@pc ~]$ git clone git://github.com/fsquillace/junest ~/.local/share/junest
 
-## Add this line to ~/.bashrc
+## Add this line to ~/.bash_profile
 export PATH=~/.local/share/junest/bin:$PATH
 
 ## Build system image
@@ -97,7 +97,7 @@ Type the following to install junest on the unprivileged Linux system:
 ## Downloading Junest
 [guest@pc ~]$ git clone git://github.com/fsquillace/junest ~/.local/share/junest
 
-## Add this line to ~/.bashrc
+## Add this line to ~/.bash_profile
 export PATH=~/.local/share/junest/bin:$PATH
 
 ## Installing Junest
