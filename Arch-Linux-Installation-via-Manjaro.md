@@ -53,6 +53,8 @@ So, after the `bootctl install` step, as outlined below, do also carry out the f
 [root@pc /]# cp -a /boot/initramfs-linux-fallback.img /boot/efi/EFI/arch/
 ```
 
+Kindly tweak the other steps accordingly in accordance with the `/boot/efi` esp.
+
 ## Procedure 1: Partition hard drive for Mac OS X to leave as much space as desired for GNU/Linux
 
 For Mac OS X:
