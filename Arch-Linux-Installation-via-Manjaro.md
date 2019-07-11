@@ -44,7 +44,7 @@ Mainly, you would need to set up your boot partition on the `/boot/efi` esp (EFI
 So, after the `bootctl install` step, as outlined below, do also carry out the following:
 
 ```
-[pc user]# mkdir -p /boot/efi/EFI/arch
+[pc user]# mkdir -p /mnt/boot/efi/EFI/arch
 [pc user]# mount /dev/sda1 /mnt/boot/efi/EFI/arch ## Replacing '1' with number for Arch Linux EFI Partition, mounting EFI partition
 
 ## After bootctl install step
