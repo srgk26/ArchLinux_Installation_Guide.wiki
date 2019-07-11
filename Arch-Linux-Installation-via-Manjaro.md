@@ -226,5 +226,17 @@ linux /vmlinuz-linux
 initrd /initramfs-linux.img
 options root=PARTUUID=<insert PARTUUID of sda4 here without quotation marks> rw ## tip: In vim, press esc + `:r! blkid` to get blkid
 
+[root@pc /]# mkdir /etc/pacman.d/hooks
+[root@pc /]# vim /etc/pacman.d/hooks/100-systemd-boot.hook ## Automatically updates systemd-boot
+[Trigger]
+Type = Package
+Operation = Upgrade
+Target = systemd
+
+[Action]
+Description = Updating systemd-boot
+When = PostTransaction
+Exec = /usr/bin/bootctl update
+
 ### Continue with the remaining procedures from above.
 ```
