@@ -39,18 +39,16 @@ Users using system76 wishing to install Arch Linux, this article would also be o
 
 https://ebobby.org/2018/07/15/archlinux-on-oryp4/
 
-Mainly, you would need to set up your boot partition on the `/boot/efi` esp (EFI system partition), instead of `/boot` esp mount point, simply because System76's firmware updates recognise only the `/boot/efi` esp. You would also need to manually copy over the kernel and initramfs files from `/boot` to `/boot/efi` esp.
+Mainly, you would need to set up your boot partition on the `/boot/efi` esp (EFI system partition), instead of `/boot` esp mount point, simply because System76's firmware updates recognise only the `/boot/efi` esp. You would need to state the path for the `bootctl install` process as well.
 
-So, after the `bootctl install` step, as outlined below, do also carry out the following:
+So do carry out the following before the `bootctl install` step:
 
 ```
-[pc user]# mkdir -p /mnt/boot/efi/EFI/arch
-[pc user]# mount /dev/sda1 /mnt/boot/efi/EFI/arch ## Replacing '1' with number for Arch Linux EFI Partition, mounting EFI partition
+[pc user]# mkdir -p /mnt/boot/efi
+[pc user]# mount /dev/sda1 /mnt/boot/efi ## Replacing '1' with number for Arch Linux EFI Partition, mounting EFI partition
 
-## After bootctl install step
-[root@pc /]# cp -a /boot/vmlinuz-linux /boot/efi/EFI/arch/
-[root@pc /]# cp -a /boot/initramfs-linux.img /boot/efi/EFI/arch/
-[root@pc /]# cp -a /boot/initramfs-linux-fallback.img /boot/efi/EFI/arch/
+### After arch-chroot into Arch Linux root partition:
+[root@pc /]# bootctl --path=/boot/efi install ## Installing systemd-boot bootloader
 ```
 
 Kindly tweak the other steps accordingly in accordance with the `/boot/efi` esp.
@@ -230,7 +228,7 @@ The procedure above makes use of the already installed grub bootloader by Manjar
 [pc user]# mount /dev/sda1 /mnt/boot ## Replacing '1' with number for Arch Linux EFI Partition, mounting EFI partition
 
 ### After arch-chroot into Arch Linux root partition:
-[root@pc /]# bootctl-install ## Installing systemd-boot bootloader
+[root@pc /]# bootctl install ## Installing systemd-boot bootloader
 [root@pc /]# vim /boot/loader/loader.conf ## Edit Arch Linux EFI boot loader configuration
 default arch
 timeout 5
