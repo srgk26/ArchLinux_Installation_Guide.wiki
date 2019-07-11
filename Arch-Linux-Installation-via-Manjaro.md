@@ -205,13 +205,13 @@ The procedure above makes use of the already installed grub bootloader by Manjar
 
 ```
 [pc user]# cgdisk /dev/sda ## Create a 512MB EFI partition (Hex code: EF00) named 'Arch Linux EFI Partition'
-[pc user]# cryptsetup -yv luksFormat /dev/sda4 ## Encrypting Arch Linux Partition, type password used for decryption
-[pc user]# cryptsetup luksOpen /dev/sda4 cryptroot ## Decrypt and open Arch Linux Partition
-[pc user]# mkfs.ext4 /dev/mapper/cryptroot
+[pc user]# cryptsetup -yv luksFormat /dev/sda3 ## Encrypting Arch Linux Partition, type password used for decryption
+[pc user]# cryptsetup luksOpen /dev/sda3 cryptroot ## Decrypt and open Arch Linux Partition
+[pc user]# mkfs.ext3 /dev/mapper/cryptroot
 [pc user]# mount /dev/mapper/cryptroot /mnt
-[pc user]# mkfs.vfat /dev/sda6 ## Replacing '6' with number for Arch Linux EFI Partition, configuring partition into vfat32 file system
-[pc user]# mkdir /mnt/boot
-[pc user]# mount /dev/sda6 /mnt/boot ## Replacing '6' with number for Arch Linux EFI Partition, mounting EFI partition
+[pc user]# mkfs.vfat /dev/sda1 ## Replacing '1' with number for Arch Linux EFI Partition, configuring partition into vfat32 file system
+[pc user]# mkdir -p /mnt/boot/efi ## Mounting on /boot/efi instead of /boot as this is preferred for systemd-boot
+[pc user]# mount /dev/sda1 /mnt/boot/efi ## Replacing '1' with number for Arch Linux EFI Partition, mounting EFI partition
 
 ### After arch-chroot into Arch Linux root partition:
 [root@pc /]# bootctl-install ## Installing systemd-boot bootloader
