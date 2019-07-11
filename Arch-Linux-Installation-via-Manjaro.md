@@ -39,7 +39,7 @@ Users using system76 wishing to install Arch Linux, this article would also be o
 
 https://ebobby.org/2018/07/15/archlinux-on-oryp4/
 
-Mainly, you would need to set up your boot partition on the `/boot/efi` esp, instead of `/boot` esp mount point, simply because System76's firmware updates recognise only the `/boot/efi` esp. You would also need to manually copy over the kernel and initramfs files from `/boot` to `/boot/efi` esp.
+Mainly, you would need to set up your boot partition on the `/boot/efi` esp (EFI system partition), instead of `/boot` esp mount point, simply because System76's firmware updates recognise only the `/boot/efi` esp. You would also need to manually copy over the kernel and initramfs files from `/boot` to `/boot/efi` esp.
 
 So, after the `bootctl install` step, as outlined below, do also carry out the following:
 
