@@ -39,19 +39,7 @@ Users using system76 wishing to install Arch Linux, this article would also be o
 
 https://ebobby.org/2018/07/15/archlinux-on-oryp4/
 
-Mainly, you would need to set up your boot partition on the `/boot/efi` esp (EFI system partition), instead of `/boot` esp mount point, simply because System76's firmware updates recognise only the `/boot/efi` esp. You would need to state the path for the `bootctl install` process as well.
-
-So do carry out the following before the `bootctl install` step:
-
-```
-[pc user]# mkdir -p /mnt/boot/efi
-[pc user]# mount /dev/sda1 /mnt/boot/efi ## Replacing '1' with number for Arch Linux EFI Partition, mounting EFI partition
-
-### After arch-chroot into Arch Linux root partition:
-[root@pc /]# bootctl --path=/boot/efi install ## Installing systemd-boot bootloader
-```
-
-Kindly tweak the other steps accordingly in accordance with the `/boot/efi` esp.
+Mainly, you would need to set up your boot partition on the `/boot/efi` esp (EFI system partition), instead of `/boot` esp mount point, simply because System76's firmware updates recognise only the `/boot/efi` esp. 
 
 ## Procedure 1: Partition hard drive for Mac OS X to leave as much space as desired for GNU/Linux
 
