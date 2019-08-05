@@ -221,12 +221,52 @@ The procedure above makes use of the already installed grub bootloader by Manjar
 default arch
 timeout 5
 
-[root@pc /]# mkdir /boot/loader/entries
+[root@pc /]# vim /boot/loader/entries/arch.conf ## Edit Arch Linux EFI boot loader configuration
+title Arch Linux Encrypted
+linux /vmlinuz-linux
+initrd /initramfs-linux.img
+options rw cryptdevice=UUID=<insert UUID of sda3 here without quotation marks>:cryptroot root=/dev/mapper/cryptroot ## tip: In vim, press esc + `:r! blkid` to get blkid
+
+[root@pc /]# vim /etc/mkinitcpio.conf (line 52) --> add hook
+...............................
+... keyboard **encrypt** fsck)
+
+[root@pc /]# mkinitcpio -p linux ## Installs initramfs/vmlinuz-linux images onto /boot
+[root@pc /]# mkdir /etc/pacman.d/hooks
+[root@pc /]# vim /etc/pacman.d/hooks/100-systemd-boot.hook ## Automatically updates systemd-boot
+[Trigger]
+Type = Package
+Operation = Upgrade
+Target = systemd
+
+[Action]
+Description = Updating systemd-boot
+When = PostTransaction
+Exec = /usr/bin/bootctl update
+
+### Continue with the remaining procedures from above.
+```
+To use unencrypted systemd-boot EFI boot partition, perform these additional steps instead:
+
+```
+[pc user]# cgdisk /dev/sda ## Create a 512MB EFI partition (Hex code: EF00) named 'EFI System Partition'
+[pc user]# mkfs.ext4 /dev/sda3
+[pc user]# mount /dev/sda3 /mnt
+[pc user]# mkfs.vfat /dev/sda1 ## Replacing '1' with number for Arch Linux EFI Partition, configuring partition into vfat32 file system
+[pc user]# mkdir /mnt/boot
+[pc user]# mount /dev/sda1 /mnt/boot ## Replacing '1' with number for Arch Linux EFI Partition, mounting EFI partition
+
+### After arch-chroot into Arch Linux root partition:
+[root@pc /]# bootctl install ## Installing systemd-boot bootloader
+[root@pc /]# vim /boot/loader/loader.conf ## Edit Arch Linux EFI boot loader configuration
+default arch
+timeout 5
+
 [root@pc /]# vim /boot/loader/entries/arch.conf ## Edit Arch Linux EFI boot loader configuration
 title Arch Linux
 linux /vmlinuz-linux
 initrd /initramfs-linux.img
-options root=PARTUUID=<insert PARTUUID of sda4 here without quotation marks> rw ## tip: In vim, press esc + `:r! blkid` to get blkid
+options root=PARTUUID=<insert PARTUUID of sda3 here without quotation marks> rw ## tip: In vim, press esc + `:r! blkid` to get blkid
 
 [root@pc /]# mkdir /etc/pacman.d/hooks
 [root@pc /]# vim /etc/pacman.d/hooks/100-systemd-boot.hook ## Automatically updates systemd-boot
